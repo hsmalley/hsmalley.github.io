@@ -3,8 +3,6 @@ title: "SELINUX"
 description: "SELinux notes — explicitly a work in progress: packages and getting started with policy management."
 date: 2023-09-29
 url: "/how-to/SELINUX/"
-description: "[!danger]
-WORK IN PROGRESS"
 tags: ["linux", "security", "selinux"]
 ---
 
