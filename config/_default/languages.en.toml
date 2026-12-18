@@ -4,7 +4,6 @@ weight = 1
 title = "Hugh Smalley"
 
 [params]
-  displayName = "English"
   isoCode = "en"
   rtl = false
   dateFormat = "2 January 2006"

@@ -32,7 +32,6 @@ smartTOC = true
   showAuthor = false
   showReadingTime = true
   showTableOfContents = true
-  showBreadcrumbs = false
   showPagination = true
 
 [list]

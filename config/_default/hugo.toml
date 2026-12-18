@@ -4,14 +4,10 @@ theme = "blowfish"
 copyright = "Copyright © 2023-2026 Hugh Smalley"
 
 enableRobotsTXT = true
-enableEmoji = true
 summaryLength = 30
 
 [pagination]
   pagerSize = 10
-
-[imaging]
-  anchor = "Center"
 
 [taxonomies]
   tag = "tags"
