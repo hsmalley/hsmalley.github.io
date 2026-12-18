@@ -2,13 +2,12 @@ name: Build site
 
 on:
   push:
-    branches: [main, redesign]
+    branches: [main]
   pull_request:
     branches: [main]
 
-# Least privilege by default: GITHUB_TOKEN is read-only. The deploy
-# workflow that replaces this one at cutover escalates pages:write /
-# id-token:write in its own scope.
+# Least privilege by default: GITHUB_TOKEN is read-only. The pages.yml
+# deploy workflow escalates pages:write / id-token:write in its own scope.
 permissions:
   contents: read
 
