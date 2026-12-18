@@ -10,7 +10,7 @@ Runs on port 548
 
 Use netatalk to get the latest (final) spec of AFP running on your systems. Uses krb5 if you have it setup. Man pages tell you want to do.
 
-The short version is this: Install netatalk & avahi, open the ports on your FW, edit your `/etc/netatalk/afp.conf` file to add your shares. (Re)Start the netatalk service. Enjoy your shares and time machine. I tested this under Rocky 8 and CentOS 7. YMMV
+The short version is this: Install netatalk & avahi, open the ports on your FW, edit your `/etc/netatalk/afp.conf` file to add your shares. (Re)Start the netatalk service. Enjoy your shares and time machine. I tested this under Rocky 8 (CentOS 7 has since gone EOL). YMMV
 
 ```
 ;  

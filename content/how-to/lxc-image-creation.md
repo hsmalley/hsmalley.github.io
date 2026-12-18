@@ -6,9 +6,9 @@ description: "Using LXD/LXC to create an LXC image"
 tags: ["linux", "lxc", "lxd"]
 ---
 
-> [!warning] <span class="twemoji">![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdib3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEzIDE0aC0yVjloMm0wIDloLTJ2LTJoMk0xIDIxaDIyTDEyIDIgMSAyMVoiIC8+PC9zdmc+)</span> **WARNING:** THIS NEEDS SOME LOVE\
+> [!warning] ⚠️ THIS NEEDS SOME LOVE\
 > I wrote it back 2019 and I can do this without LXD now\
-> <span class="twemoji">![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdib3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTMgN1Y1aDJWNGEyIDIgMCAwIDEgMi0yaDZ2N2wyLjUtMS41TDE4IDlWMmgxYzEuMDUgMCAyIC45NSAyIDJ2MTZjMCAxLjA1LS45NSAyLTIgMkg3Yy0xLjA1IDAtMi0uOTUtMi0ydi0xSDN2LTJoMnYtNEgzdi0yaDJWN0gzbTQgNEg1djJoMnYtMm0wLTRWNUg1djJoMm0wIDEydi0ySDV2MmgyWiIgLz48L3N2Zz4=)</span> **NOTE** If you want to use LXD this should still work
+> ✏️ If you want to use LXD this should still work
 ## Step 0
 
 We'll need the following to get started

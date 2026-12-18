@@ -57,7 +57,7 @@ First things first, create a password hash for the user. You can generate it a n
 > [!example]
 >
 > ```bash
-> python -c 'from hashlib import sha1; print "*" + sha1(sha1("PasswordHere").digest()).hexdigest().upper()'
+> python3 -c 'from hashlib import sha1; print("*" + sha1(sha1(b"PasswordHere").digest()).hexdigest().upper())'
 > ```
 Once you have the password hash for the user you want to create, use the following example to create your database
 

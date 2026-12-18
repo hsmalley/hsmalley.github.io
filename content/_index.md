@@ -11,6 +11,14 @@ aliases:
   - "/recipes/Marry Me Chicken/"
   - "/how-to/Docker/"
   - "/how-to/Teraform/"
+  - "/how-to/LXC/"
+  - "/how-to/Apptainer/"
+  - "/how-to/Restic/"
+  - "/how-to/Warewulf/"
+  - "/how-to/NETWORKING/"
+  - "/how-to/Podman/"
+  - "/how-to/DNS/"
+  - "/how-to/Windows/"
 ---
 
 I write about the things I work on: HPC clusters, Linux, and automation.
