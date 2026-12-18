@@ -1,7 +1,7 @@
 # -- Theme Options --
-colorScheme = "autumn"
-defaultAppearance = "light"
-autoSwitchAppearance = true
+colorScheme = "velvet"
+defaultAppearance = "dark"
+autoSwitchAppearance = false
 
 enableA11y = true
 enableSearch = true
@@ -24,7 +24,7 @@ disableImageOptimization = false
   showMenu = true
   showCopyright = true
   showThemeAttribution = true
-  showAppearanceSwitcher = true
+  showAppearanceSwitcher = false
   showScrollToTop = true
 
 [homepage]

@@ -1,0 +1,249 @@
+/* ============================================================
+   Velvet — over-the-top bombastic dark romance, ported from
+   the velvet-chains aesthetic. Fuchsia/violet/crimson glows
+   on purple-black. No restraint.
+   ============================================================ */
+
+/* --- Self-hosted fonts (Crimson Text + Fira Code) --- */
+@font-face {
+  font-family: 'Crimson Text';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/CrimsonText-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Crimson Text';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/CrimsonText-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Crimson Text';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/CrimsonText-400-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Fira Code';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/FiraCode-400.woff2') format('woff2');
+}
+
+/* Feed the fonts into Blowfish's compiled Tailwind vars */
+:root {
+  --default-font-family: 'Crimson Text', 'Playfair Display', 'Times New Roman', serif;
+  --default-mono-font-family: 'Fira Code', 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  --font-sans: 'Crimson Text', 'Playfair Display', 'Times New Roman', serif;
+  --font-mono: 'Fira Code', 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+}
+
+/* --- Fixed gradient backdrop + bisexual-lighting glow washes --- */
+body {
+  font-family: 'Crimson Text', 'Playfair Display', 'Times New Roman', serif;
+  line-height: 1.7;
+  background:
+    radial-gradient(circle at 20% 80%, rgba(217, 70, 239, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(190, 18, 60, 0.1) 0%, transparent 50%),
+    linear-gradient(
+      135deg,
+      #000000 0%,
+      #0a0005 15%,
+      #0f0008 30%,
+      #1a0010 45%,
+      #0d0208 60%,
+      #050002 80%,
+      #000000 100%
+    );
+  background-attachment: fixed;
+}
+
+/* --- Gradient-text headings with glow + slow pulse --- */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  background: linear-gradient(
+    45deg,
+    #d946ef 0%,
+    #9333ea 25%,
+    #c2410c 50%,
+    #dc2626 75%,
+    #be123c 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow:
+    0 0 25px rgba(217, 70, 239, 0.4),
+    0 0 50px rgba(147, 51, 234, 0.2);
+  font-weight: bold;
+  letter-spacing: 0.02em;
+}
+
+@keyframes darkPulse {
+  0%,
+  100% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+h1 {
+  animation: darkPulse 4s ease-in-out infinite;
+}
+
+/* --- Glowing fuchsia links, crimson hover --- */
+a {
+  color: #d946ef;
+  text-shadow: 0 0 8px rgba(217, 70, 239, 0.3);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+a:hover {
+  color: #be123c;
+  text-shadow:
+    0 0 15px rgba(190, 18, 60, 0.6),
+    0 0 30px rgba(217, 70, 239, 0.4);
+  text-decoration-color: rgba(190, 18, 60, 0.5);
+}
+
+/* --- Code: black glass, fuchsia cage, glow --- */
+pre {
+  background: linear-gradient(145deg, #000000 0%, #0a0005 100%) !important;
+  border: 2px solid #d946ef;
+  border-radius: 12px;
+  padding: 2rem;
+  overflow-x: auto;
+  box-shadow:
+    0 0 25px rgba(217, 70, 239, 0.3),
+    inset 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+code {
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.95), rgba(5, 0, 2, 0.98));
+  padding: 0.3em 0.6em;
+  border-radius: 6px;
+  font-family: 'Fira Code', 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  color: #f3e8ff;
+  border: 1px solid rgba(217, 70, 239, 0.3);
+}
+
+pre code {
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+/* --- Theatrical blockquotes --- */
+blockquote {
+  border-left: 5px solid #d946ef;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.95), rgba(3, 0, 1, 0.98));
+  border-radius: 0 15px 15px 0;
+  box-shadow:
+    0 4px 15px rgba(217, 70, 239, 0.2),
+    inset 0 2px 8px rgba(0, 0, 0, 0.9);
+  font-style: italic;
+  position: relative;
+}
+
+/* --- Tables: fuchsia-tinted heads --- */
+table {
+  background: linear-gradient(145deg, rgba(0, 0, 0, 0.9), rgba(5, 0, 2, 0.95));
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(217, 70, 239, 0.2);
+}
+
+th,
+td {
+  border-bottom: 1px solid rgba(217, 70, 239, 0.3);
+}
+
+th {
+  background: linear-gradient(135deg, rgba(217, 70, 239, 0.3), rgba(147, 51, 234, 0.2));
+  color: #f3e8ff;
+  text-shadow: 0 0 8px rgba(217, 70, 239, 0.4);
+}
+
+/* --- Admonitions: velvet callout palette ---
+   info/note/... = violet, warning/tip/... = fuchsia, danger/... = crimson */
+:root {
+  --adm-note-bg: rgba(147, 51, 234, 0.1);
+  --adm-note-border: #9333ea;
+  --adm-note-text: #f3e8ff;
+  --adm-info-bg: rgba(147, 51, 234, 0.1);
+  --adm-info-border: #9333ea;
+  --adm-info-text: #f3e8ff;
+  --adm-question-bg: rgba(147, 51, 234, 0.1);
+  --adm-question-border: #9333ea;
+  --adm-question-text: #f3e8ff;
+  --adm-success-bg: rgba(147, 51, 234, 0.1);
+  --adm-success-border: #9333ea;
+  --adm-success-text: #f3e8ff;
+  --adm-abstract-bg: rgba(147, 51, 234, 0.1);
+  --adm-abstract-border: #9333ea;
+  --adm-abstract-text: #f3e8ff;
+  --adm-quote-bg: rgba(147, 51, 234, 0.1);
+  --adm-quote-border: #9333ea;
+  --adm-quote-text: #f3e8ff;
+  --adm-warning-bg: rgba(217, 70, 239, 0.1);
+  --adm-warning-border: #d946ef;
+  --adm-warning-text: #f3e8ff;
+  --adm-tip-bg: rgba(217, 70, 239, 0.1);
+  --adm-tip-border: #d946ef;
+  --adm-tip-text: #f3e8ff;
+  --adm-important-bg: rgba(217, 70, 239, 0.1);
+  --adm-important-border: #d946ef;
+  --adm-important-text: #f3e8ff;
+  --adm-example-bg: rgba(217, 70, 239, 0.1);
+  --adm-example-border: #d946ef;
+  --adm-example-text: #f3e8ff;
+  --adm-bug-bg: rgba(217, 70, 239, 0.1);
+  --adm-bug-border: #d946ef;
+  --adm-bug-text: #f3e8ff;
+  --adm-todo-bg: rgba(217, 70, 239, 0.1);
+  --adm-todo-border: #d946ef;
+  --adm-todo-text: #f3e8ff;
+  --adm-danger-bg: rgba(190, 18, 60, 0.12);
+  --adm-danger-border: #be123c;
+  --adm-danger-text: #f3e8ff;
+  --adm-failure-bg: rgba(190, 18, 60, 0.12);
+  --adm-failure-border: #be123c;
+  --adm-failure-text: #f3e8ff;
+  --adm-caution-bg: rgba(190, 18, 60, 0.12);
+  --adm-caution-border: #be123c;
+  --adm-caution-text: #f3e8ff;
+}
+
+/* --- Selection + scrollbar --- */
+::selection {
+  background: rgba(217, 70, 239, 0.4);
+  color: #f3e8ff;
+}
+
+::-webkit-scrollbar {
+  width: 14px;
+}
+
+::-webkit-scrollbar-track {
+  background: linear-gradient(180deg, #000000, #0a0005);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #d946ef, #be123c);
+  border-radius: 10px;
+  border: 2px solid #1a0e1a;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #be123c, #d946ef);
+}

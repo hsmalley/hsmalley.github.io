@@ -3,10 +3,10 @@
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 W, H = 1200, 630
-BG = (20, 22, 26)
-ORANGE = (238, 155, 0)       # autumn scheme primary
-TEXT = (245, 245, 245)
-MUTED = (160, 165, 175)
+BG = (10, 0, 5)               # velvet near-black
+ORANGE = (217, 70, 239)       # velvet fuchsia primary
+TEXT = (243, 232, 255)         # lavender-white
+MUTED = (196, 167, 196)        # muted lavender
 BOLD = "/System/Library/Fonts/Supplemental/Arial Bold.ttf"
 REG = "/System/Library/Fonts/Supplemental/Arial.ttf"
 
