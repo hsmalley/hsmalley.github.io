@@ -36,7 +36,6 @@ You can join a bunch of systems all at once using ansible.
 - name: Join Hosts to IPA Domain
   hosts: all
   tags: [freeipa, domain]
-  vars_files:
   vars:
     realm_packages:
       - oddjob
@@ -69,7 +68,6 @@ You can join a bunch of systems all at once using ansible.
       ansible.builtin.dnf:
         name: "{{ realm_packages }}"
         state: present
-  post_tasks:
   tasks:
     - name: Joining System(s)
       when: join_domain | bool
@@ -79,20 +77,22 @@ You can join a bunch of systems all at once using ansible.
           ansible.builtin.expect:
             command: /bin/bash -c "/usr/sbin/realm join -v --user={{ ipa_username }} {{ ipa_domain }}"
             responses:
-              Password for *: "{{ ipa_password }}"
+              Password for .*: "{{ ipa_password }}"
       rescue:
-        ansible.builtin.debug:
-          msg: "This will fail when run a second time, ensure the systems are not joined already"
+        - name: Join attempt failed
+          ansible.builtin.debug:
+            msg: "This will fail when run a second time, ensure the systems are not joined already"
     - name: Leaving System(s)
       when: leave_domain | bool
       notify: Reboot
       block:
-        - name: Join system to domain "{{ ipa_domain }}"
+        - name: Leave system from domain "{{ ipa_domain }}"
           ansible.builtin.expect:
             command: /bin/bash -c "/usr/sbin/realm leave -v --user={{ ipa_username }} {{ ipa_domain }}"
             responses:
-              Password for *: "{{ ipa_password }}"
+              Password for .*: "{{ ipa_password }}"
       rescue:
-        ansible.builtin.debug:
-          msg: "This will fail when run a second time, ensure the systems are have not left already"
+        - name: Leave attempt failed
+          ansible.builtin.debug:
+            msg: "This will fail when run a second time, ensure the systems have not left already"
 ```

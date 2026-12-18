@@ -6,7 +6,7 @@ description: "Using LXD/LXC to create an LXC image"
 tags: ["linux", "lxc", "lxd"]
 ---
 
-> [!info] **March 2023 — kept as originally published.** Versions and commands may be stale; verify before use. Queued for a refresh.
+> [!warning] **March 2023 — this information is out of date; for historical purposes only.** Commands and versions may no longer work as shown; verify against current documentation. Queued for a refresh.
 
 > [!warning] ⚠️ THIS NEEDS SOME LOVE\
 > I wrote it back 2019 and I can do this without LXD now\
