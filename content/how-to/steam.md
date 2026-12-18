@@ -6,6 +6,8 @@ description: "High score? Does that mean I broke it!?"
 tags: ["docker", "linux", "podman", "steam"]
 ---
 
+> [!info] **September 2023 — kept as originally published.** Versions and commands may be stale; verify before use. Queued for a refresh.
+
 ## SteamOS LSIO
 
 The Linux Server people have a [steamos image](https://docs.linuxserver.io/images/docker-steamos/) that works **VERY** well! … HOWEVER there's are few things that need to be tweaked since I'm using podman rather than docker.

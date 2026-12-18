@@ -4,6 +4,8 @@ date: 2024-02-08
 url: "/how-to/RPI/"
 ---
 
+> [!info] **February 2024 — kept as originally published.** Versions and commands may be stale; verify before use. Queued for a refresh.
+
 ```bash
 #!/bin/bash  
 cores=$(nproc --all)  

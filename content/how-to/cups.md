@@ -6,6 +6,8 @@ description: "Two goats this time?"
 tags: ["cups"]
 ---
 
+> [!info] **April 2023 — kept as originally published.** Versions and commands may be stale; verify before use. Queued for a refresh.
+
 ## Apple AirPrint w/ CUPS
 
 Setup your printer(s) in cups and make sure it's working and shared (and sure you have avahi installed too).

@@ -6,6 +6,8 @@ description: "IPv4 is LEGACY! USE IPv6 on all the things!"
 tags: ["ipv6", "networking"]
 ---
 
+> [!info] **January 2024 — kept as originally published.** Versions and commands may be stale; verify before use. Queued for a refresh.
+
 ## IPv6 Tokens
 
 IPv6 tokens are used when you want use your dynamic prefix but have a static suffix. So for example I want to a system to always end with `::dead:beef` this will give me a static address to use even if/when the prefix changes! I use this on servers and other devices that I want/need a static IP but still want to reach them via IPv6.

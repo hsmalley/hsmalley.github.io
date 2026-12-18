@@ -6,6 +6,8 @@ description: "Using taskfiles to get up and running"
 tags: ["taskfile", "terminal"]
 ---
 
+> [!info] **March 2023 — kept as originally published.** Versions and commands may be stale; verify before use. Queued for a refresh.
+
 [Task](https://taskfile.dev/) is a modern version of make written in go. They allow you to use yaml & jinja to define your actions and have the system build things for you. I use them to build an OPs environment and do on boarding. It's a quick and easy way to make sure you have the tools needed to do your job.
 
 > [!example]

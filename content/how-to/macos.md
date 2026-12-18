@@ -5,6 +5,8 @@ url: "/how-to/macOS/"
 tags: ["macos"]
 ---
 
+> [!info] **October 2023 — kept as originally published.** Versions and commands may be stale; verify before use. Queued for a refresh.
+
 ## Sudo w/ Touch ID
 
 Add the following to `/etc/pam.d/sudo`

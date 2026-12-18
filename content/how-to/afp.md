@@ -6,6 +6,8 @@ description: "Runs on port 548"
 tags: ["afp"]
 ---
 
+> [!info] **April 2023 — kept as originally published.** Versions and commands may be stale; verify before use. Queued for a refresh.
+
 Runs on port 548
 
 Use netatalk to get the latest (final) spec of AFP running on your systems. Uses krb5 if you have it setup. Man pages tell you want to do.

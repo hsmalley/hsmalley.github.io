@@ -5,6 +5,8 @@ url: "/how-to/MDRAID/"
 tags: ["linux", "mdraid"]
 ---
 
+> [!info] **March 2023 — kept as originally published.** Versions and commands may be stale; verify before use. Queued for a refresh.
+
 > [!example]
 >
 > ```bash

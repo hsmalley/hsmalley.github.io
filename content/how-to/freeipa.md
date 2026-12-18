@@ -6,6 +6,8 @@ description: "Because having a domain makes everything easier & harder!"
 tags: ["freeipa"]
 ---
 
+> [!info] **January 2024 — kept as originally published.** Versions and commands may be stale; verify before use. Queued for a refresh.
+
 ## Joining a Domain (IPA/AD)
 
 Joining a domain is pretty simple just run:

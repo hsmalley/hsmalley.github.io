@@ -6,6 +6,8 @@ description: "WHAT!? YOU CAN DO THAT?!"
 tags: ["tar"]
 ---
 
+> [!info] **March 2023 — kept as originally published.** Versions and commands may be stale; verify before use. Queued for a refresh.
+
 Tar stands for tape archive. So if you think of tar files like tape archives it makes it a lot easier to manage. Or so I think because I worked with tapes for years.
 
 ## Create an Archive
