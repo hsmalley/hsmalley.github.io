@@ -8,7 +8,7 @@ enableSearch = true
 enableCodeCopy = true
 enableStructuredBreadcrumbs = true
 
-mainSections = ["blog", "how-to", "recipes"]
+mainSections = ["how-to"]
 
 highlightCurrentMenuArea = true
 smartTOC = true
@@ -32,8 +32,8 @@ disableImageOptimization = false
   showRecent = true
   showRecentItems = 6
   showMoreLink = true
-  showMoreLinkText = "See all posts"
-  showMoreLinkDest = "/blog/"
+  showMoreLinkText = "See all how-tos"
+  showMoreLinkDest = "/how-to/"
 
 [article]
   showDate = true
