@@ -9,6 +9,8 @@ aliases:
   - "/blog/ipfs-first-post/"
   - "/recipes/"
   - "/recipes/Marry Me Chicken/"
+  - "/how-to/Docker/"
+  - "/how-to/Teraform/"
 ---
 
 I write about the things I work on: HPC clusters, Linux, and automation.

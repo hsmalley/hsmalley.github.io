@@ -3,7 +3,7 @@ title: "IPv6"
 date: 2024-01-17
 url: "/how-to/IPV6/"
 description: "IPv4 is LEGACY! USE IPv6 on all the things!"
-tags: ["ip6", "ipv6", "networking"]
+tags: ["ipv6", "networking"]
 ---
 
 ## IPv6 Tokens

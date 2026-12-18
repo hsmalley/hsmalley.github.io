@@ -3,7 +3,7 @@ title: "Printers! Oh what Hellish Joy"
 date: 2023-04-21
 url: "/how-to/CUPS/"
 description: "Two goats this time?"
-tags: ["airprint", "cups", "ipp", "printers"]
+tags: ["cups"]
 ---
 
 ## Apple AirPrint w/ CUPS

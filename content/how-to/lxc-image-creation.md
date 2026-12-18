@@ -3,7 +3,7 @@ title: "Building a Lxc inside of a Lxc"
 date: 2023-03-21
 url: "/how-to/LXC Image Creation/"
 description: "Using LXD/LXC to create an LXC image"
-tags: ["centos", "linux", "lxc", "lxd"]
+tags: ["linux", "lxc", "lxd"]
 ---
 
 > [!warning] <span class="twemoji">![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdib3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEzIDE0aC0yVjloMm0wIDloLTJ2LTJoMk0xIDIxaDIyTDEyIDIgMSAyMVoiIC8+PC9zdmc+)</span> **WARNING:** THIS NEEDS SOME LOVE\

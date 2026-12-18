@@ -3,7 +3,7 @@ title: "Welcome $HOME"
 date: 2023-04-06
 url: "/how-to/Dotfiles/"
 description: "Welcome $HOME"
-tags: ["dotfiles", "fresh"]
+tags: ["dotfiles"]
 ---
 
 ## What Are Dotfiles?

@@ -2,7 +2,7 @@
 title: "MacOS"
 date: 2023-10-07
 url: "/how-to/macOS/"
-tags: ["apple", "macos", "osx", "sed", "sudo"]
+tags: ["macos"]
 ---
 
 ## Sudo w/ Touch ID

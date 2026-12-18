@@ -2,7 +2,7 @@
 title: "Linux"
 date: 2023-03-20
 url: "/how-to/Linux/"
-tags: ["arch", "debian", "rhel", "rocky", "ubuntu"]
+tags: ["linux"]
 ---
 
 ## See Swap Usages

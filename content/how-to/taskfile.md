@@ -55,5 +55,5 @@ I have Taskfiles created for all of my most commonly used systems from RHEL to M
 > [!info]
 >
 > - [Taskfile Usage](https://taskfile.dev/usage/)
-> - [Taskfile API](https://taskfile.dev/api/)
+> - [Taskfile docs](https://taskfile.dev/docs/guide/)
 > - [Taskfile Styleguide](https://taskfile.dev/styleguide/)

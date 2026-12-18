@@ -3,7 +3,7 @@ title: "Apple Filing Protocol (AFP)"
 date: 2023-04-22
 url: "/how-to/AFP/"
 description: "Runs on port 548"
-tags: ["afp", "afpfs", "appletalk"]
+tags: ["afp"]
 ---
 
 Runs on port 548

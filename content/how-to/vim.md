@@ -2,7 +2,7 @@
 title: "VIM (and VI)"
 date: 2023-03-20
 url: "/how-to/VIM/"
-tags: ["vi", "vim"]
+tags: ["vim"]
 ---
 
 > [!example]

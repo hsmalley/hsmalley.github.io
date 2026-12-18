@@ -291,7 +291,7 @@ Further down we get to `tasks:` tasks are the plays that that playbook is runnin
 
 This play has something special attached to it called a `loop:` this tells the play that there's going to be more things to do so it will function in a loop, kind of like `for x in` a bash loop.
 
-When you call a variable in you have to use another kind of language aside from yaml. It's a templating language/engine called [Jinja2](https://en.wikipedia.org/wiki/Jinja_(template_engine)). Templating languages (engines) have been around for long time. They allow us to define how things should look while still allowing us to program-maticly change things. DO NOT WORRY, much like regex, you will not need to know it like you will need to understand yaml.
+When you call a variable in you have to use another kind of language aside from yaml. It's a templating language/engine called [Jinja2](https://en.wikipedia.org/wiki/Jinja_%28template_engine%29). Templating languages (engines) have been around for long time. They allow us to define how things should look while still allowing us to program-maticly change things. DO NOT WORRY, much like regex, you will not need to know it like you will need to understand yaml.
 
 To call variables we're using jinja values. So in this case the files are represented by `"{{ item }}"` and the list of files is represented by `" {{ files_to_change }}"` this is more than likely the most complex jinja you will have to remember. The various linter's will handle the rest if you mess it up. So do not worry to much!
 

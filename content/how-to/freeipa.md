@@ -3,7 +3,7 @@ title: "FreeIPA"
 date: 2024-01-17
 url: "/how-to/FreeIPA/"
 description: "Because having a domain makes everything easier & harder!"
-tags: ["ad", "domain", "freeipa", "idm", "ipa"]
+tags: ["freeipa"]
 ---
 
 ## Joining a Domain (IPA/AD)

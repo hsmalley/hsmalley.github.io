@@ -2,7 +2,7 @@
 title: "MD Raid Devices"
 date: 2023-03-20
 url: "/how-to/MDRAID/"
-tags: ["linux", "mdraid", "raid", "storage"]
+tags: ["linux", "mdraid"]
 ---
 
 > [!example]

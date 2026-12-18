@@ -2,7 +2,7 @@
 title: "Windows"
 date: 2023-03-20
 url: "/how-to/Windows/"
-tags: ["chocolatey", "powershell", "windows", "winget"]
+tags: ["powershell", "windows"]
 ---
 
 ## Setup Script

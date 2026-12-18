@@ -3,7 +3,7 @@ title: "SSH"
 date: 2023-03-20
 url: "/how-to/SSH/"
 description: "it slices, it dices, it connects EVERYTHING"
-tags: ["git", "putty", "ssh", "winget"]
+tags: ["git", "ssh"]
 ---
 
 ## Creating a Ssh Key

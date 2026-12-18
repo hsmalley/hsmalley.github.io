@@ -3,7 +3,7 @@ title: "Kubernetes"
 date: 2024-01-17
 url: "/how-to/Kubernetes/"
 description: "Make your problems scale with ease!"
-tags: ["k8s", "kubernetes", "wip"]
+tags: ["kubernetes"]
 ---
 
 ## Tips

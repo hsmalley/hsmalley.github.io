@@ -2,7 +2,7 @@
 title: "MTR Testing Connections… for Fun and Profit?"
 date: 2023-03-24
 url: "/how-to/MTR/"
-tags: ["icmp", "mtr", "networking", "openssl", "tcp", "traceroute", "udp"]
+tags: ["mtr", "networking"]
 ---
 
 ## A Word about ICMP

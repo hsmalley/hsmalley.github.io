@@ -3,7 +3,7 @@ title: "Using ffmpeg"
 date: 2023-03-20
 url: "/how-to/FFMPEG/"
 description: "FFMPEG ‍‍and you!!!"
-tags: ["audio", "ffmpeg", "makemkv", "video"]
+tags: ["ffmpeg"]
 ---
 
 ## Combine Video Files

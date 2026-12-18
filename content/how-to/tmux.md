@@ -3,7 +3,7 @@ title: "TMUX - Let's Multitask"
 date: 2023-03-21
 url: "/how-to/TMUX/"
 description: "Using tmux allows us to multitask on the terminal"
-tags: ["bash", "shell", "ssh", "terminal", "tmux"]
+tags: ["bash", "ssh", "terminal", "tmux"]
 ---
 
 ## Getting Started

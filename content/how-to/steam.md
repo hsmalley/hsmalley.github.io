@@ -3,7 +3,7 @@ title: "Steam"
 date: 2023-09-29
 url: "/how-to/Steam/"
 description: "High score? Does that mean I broke it!?"
-tags: ["docker", "gaming", "linux", "macvlan", "podman", "steam"]
+tags: ["docker", "linux", "podman", "steam"]
 ---
 
 ## SteamOS LSIO
