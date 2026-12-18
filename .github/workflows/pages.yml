@@ -1,0 +1,56 @@
+name: Deploy site
+
+# Deploys only when site inputs change; a code-only merge moves nothing
+# on the site. A manual run deploys any ref without merging it.
+# (horseradssh/pages.yml pattern, adapted for Hugo.)
+on:
+  push:
+    branches: [main]
+    paths:
+      - content/**
+      - config/**
+      - assets/**
+      - static/**
+      - layouts/**
+      - archetypes/**
+      - themes/blowfish
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+
+# OIDC publish: pages:write pushes the deploy, id-token:write mints the
+# token Actions verifies, contents:read covers the checkout.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Serialize deploys: an in-flight publish finishes rather than leaving
+# the site half-updated.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "0.172.4"
+      - run: hugo --minify
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

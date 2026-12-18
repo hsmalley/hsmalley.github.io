@@ -1,0 +1,393 @@
+/* ============================================================
+   Velvet — over-the-top bombastic dark romance, ported from
+   the velvet-chains aesthetic. Fuchsia/violet/crimson glows
+   on purple-black. No restraint.
+   ============================================================ */
+
+/* --- Self-hosted fonts (Crimson Text + Fira Code) --- */
+@font-face {
+  font-family: 'Crimson Text';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/CrimsonText-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Crimson Text';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/CrimsonText-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Crimson Text';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/CrimsonText-400-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Fira Code';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/FiraCode-400.woff2') format('woff2');
+}
+
+/* Feed the fonts into Blowfish's compiled Tailwind vars */
+:root {
+  --default-font-family: 'Crimson Text', 'Playfair Display', 'Times New Roman', serif;
+  --default-mono-font-family: 'Fira Code', 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  --font-sans: 'Crimson Text', 'Playfair Display', 'Times New Roman', serif;
+  --font-mono: 'Fira Code', 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+}
+
+/* --- Fixed gradient backdrop + bisexual-lighting glow washes --- */
+body {
+  font-family: 'Crimson Text', 'Playfair Display', 'Times New Roman', serif;
+  line-height: 1.7;
+  background:
+    radial-gradient(circle at 75% 65%, rgba(45, 226, 230, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 20% 80%, rgba(217, 70, 239, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(190, 18, 60, 0.1) 0%, transparent 50%),
+    linear-gradient(
+      135deg,
+      #000000 0%,
+      #0a0005 15%,
+      #0f0008 30%,
+      #1a0010 45%,
+      #02141b 60%,
+      #050002 80%,
+      #000000 100%
+    );
+  background-attachment: fixed;
+}
+
+/* --- Gradient-text headings with glow + slow pulse --- */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  background: linear-gradient(
+    45deg,
+    #2de2e6 0%,
+    #d946ef 30%,
+    #9333ea 55%,
+    #ff7f50 80%,
+    #be123c 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow:
+    0 0 25px rgba(217, 70, 239, 0.4),
+    0 0 50px rgba(147, 51, 234, 0.2),
+    0 0 30px rgba(45, 226, 230, 0.25);
+  font-weight: bold;
+  letter-spacing: 0.02em;
+}
+
+@keyframes darkPulse {
+  0%,
+  100% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+h1 {
+  animation: darkPulse 4s ease-in-out infinite;
+}
+
+/* --- Glowing fuchsia links, crimson hover --- */
+a {
+  color: #d946ef;
+  text-shadow: 0 0 8px rgba(217, 70, 239, 0.3);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+a:hover {
+  color: #2de2e6;
+  text-shadow:
+    0 0 15px rgba(45, 226, 230, 0.6),
+    0 0 30px rgba(217, 70, 239, 0.4);
+  text-decoration-color: rgba(45, 226, 230, 0.5);
+}
+
+/* --- Code: black glass, fuchsia cage, glow --- */
+pre {
+  background: linear-gradient(145deg, #000000 0%, #0a0005 100%) !important;
+  border: 2px solid #d946ef;
+  border-radius: 12px;
+  padding: 2rem;
+  overflow-x: auto;
+  box-shadow:
+    0 0 25px rgba(217, 70, 239, 0.3),
+    inset 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+code {
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.95), rgba(5, 0, 2, 0.98));
+  padding: 0.3em 0.6em;
+  border-radius: 6px;
+  font-family: 'Fira Code', 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  color: #f3e8ff;
+  border: 1px solid rgba(217, 70, 239, 0.3);
+}
+
+pre code {
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+/* --- Theatrical blockquotes --- */
+blockquote {
+  border-left: 5px solid #d946ef;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.95), rgba(3, 0, 1, 0.98));
+  border-radius: 0 15px 15px 0;
+  box-shadow:
+    0 4px 15px rgba(217, 70, 239, 0.2),
+    inset 0 2px 8px rgba(0, 0, 0, 0.9);
+  font-style: italic;
+  position: relative;
+}
+
+/* --- Tables: fuchsia-tinted heads --- */
+table {
+  background: linear-gradient(145deg, rgba(0, 0, 0, 0.9), rgba(5, 0, 2, 0.95));
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(217, 70, 239, 0.2);
+}
+
+th,
+td {
+  border-bottom: 1px solid rgba(217, 70, 239, 0.3);
+}
+
+th {
+  background: linear-gradient(135deg, rgba(45, 226, 230, 0.28), rgba(217, 70, 239, 0.28));
+  color: #f3e8ff;
+  text-shadow: 0 0 8px rgba(45, 226, 230, 0.4);
+}
+
+/* --- Admonitions: velvet callout palette ---
+   note = violet, info/success/... = Miami aqua, warning/tip/... = fuchsia, danger/... = crimson */
+:root,
+html.dark {
+  --adm-note-bg: rgba(147, 51, 234, 0.1);
+  --adm-note-border: #9333ea;
+  --adm-note-text: #f3e8ff;
+  --adm-info-bg: rgba(45, 226, 230, 0.1);
+  --adm-info-border: #2de2e6;
+  --adm-info-text: #f3e8ff;
+  --adm-question-bg: rgba(45, 226, 230, 0.1);
+  --adm-question-border: #2de2e6;
+  --adm-question-text: #f3e8ff;
+  --adm-success-bg: rgba(45, 226, 230, 0.1);
+  --adm-success-border: #2de2e6;
+  --adm-success-text: #f3e8ff;
+  --adm-abstract-bg: rgba(45, 226, 230, 0.1);
+  --adm-abstract-border: #2de2e6;
+  --adm-abstract-text: #f3e8ff;
+  --adm-quote-bg: rgba(45, 226, 230, 0.1);
+  --adm-quote-border: #2de2e6;
+  --adm-quote-text: #f3e8ff;
+  --adm-warning-bg: rgba(217, 70, 239, 0.1);
+  --adm-warning-border: #d946ef;
+  --adm-warning-text: #f3e8ff;
+  --adm-tip-bg: rgba(217, 70, 239, 0.1);
+  --adm-tip-border: #d946ef;
+  --adm-tip-text: #f3e8ff;
+  --adm-important-bg: rgba(217, 70, 239, 0.1);
+  --adm-important-border: #d946ef;
+  --adm-important-text: #f3e8ff;
+  --adm-example-bg: rgba(217, 70, 239, 0.1);
+  --adm-example-border: #d946ef;
+  --adm-example-text: #f3e8ff;
+  --adm-bug-bg: rgba(217, 70, 239, 0.1);
+  --adm-bug-border: #d946ef;
+  --adm-bug-text: #f3e8ff;
+  --adm-todo-bg: rgba(217, 70, 239, 0.1);
+  --adm-todo-border: #d946ef;
+  --adm-todo-text: #f3e8ff;
+  --adm-danger-bg: rgba(190, 18, 60, 0.12);
+  --adm-danger-border: #be123c;
+  --adm-danger-text: #f3e8ff;
+  --adm-failure-bg: rgba(190, 18, 60, 0.12);
+  --adm-failure-border: #be123c;
+  --adm-failure-text: #f3e8ff;
+  --adm-caution-bg: rgba(190, 18, 60, 0.12);
+  --adm-caution-border: #be123c;
+  --adm-caution-text: #f3e8ff;
+}
+
+/* --- Selection + scrollbar --- */
+::selection {
+  background: rgba(45, 226, 230, 0.4);
+  color: #050002;
+}
+
+::-webkit-scrollbar {
+  width: 14px;
+}
+
+::-webkit-scrollbar-track {
+  background: linear-gradient(180deg, #000000, #0a0005);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #2de2e6, #d946ef 50%, #be123c);
+  border-radius: 10px;
+  border: 2px solid #1a0e1a;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #be123c, #d946ef 50%, #2de2e6);
+}
+
+/* --- Responsiveness: code, tables, long tokens --- */
+pre {
+  width: 100%;
+}
+
+.prose :where(p, li) code {
+  overflow-wrap: anywhere;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* anything still wider than the viewport must not drag the page sideways */
+body {
+  overflow-x: clip;
+}
+
+/* Blowfish wraps every code block in .highlight-wrapper with overflow:hidden,
+   which clips the fuchsia cage glow and swallows any line the inner pre
+   fails to scroll — let the wrapper breathe, the pre handles scrolling */
+.highlight-wrapper {
+  overflow: visible;
+  box-shadow: none;
+}
+
+@media (max-width: 768px) {
+  pre {
+    padding: 1.25rem 1rem;
+    border-width: 1px;
+  }
+  .prose table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+/* Chroma: outrank Blowfish's html.dark-scoped GitHub palette (same
+   specificity, our bundle order wins) — without this prefix their
+   html.dark .chroma rules beat the velvet palette above */
+html.dark .chroma .c,
+html.dark .chroma .cm,
+html.dark .chroma .cp,
+html.dark .chroma .cpf,
+html.dark .chroma .cs,
+html.dark .chroma .ch {
+  color: #9d829d;
+  font-style: italic;
+}
+html.dark .chroma .gp,
+html.dark .chroma .gu {
+  color: #9d829d;
+}
+html.dark .chroma .gh {
+  color: #f3e8ff;
+  font-weight: 600;
+}
+html.dark .chroma .k,
+html.dark .chroma .kc,
+html.dark .chroma .kd,
+html.dark .chroma .kn,
+html.dark .chroma .kp,
+html.dark .chroma .kr,
+html.dark .chroma .kt {
+  color: #d946ef;
+}
+html.dark .chroma .s,
+html.dark .chroma .sa,
+html.dark .chroma .sb,
+html.dark .chroma .sc,
+html.dark .chroma .sd,
+html.dark .chroma .sh,
+html.dark .chroma .si,
+html.dark .chroma .sr,
+html.dark .chroma .ss,
+html.dark .chroma .sx,
+html.dark .chroma .dl,
+html.dark .chroma .gi {
+  color: #2de2e6;
+}
+html.dark .chroma .se {
+  color: #ff7f50;
+}
+html.dark .chroma .m,
+html.dark .chroma .mb,
+html.dark .chroma .mf,
+html.dark .chroma .mh,
+html.dark .chroma .mi,
+html.dark .chroma .mo,
+html.dark .chroma .il {
+  color: #ff7f50;
+}
+html.dark .chroma .nf,
+html.dark .chroma .fm {
+  color: #ff6b9d;
+}
+html.dark .chroma .nc,
+html.dark .chroma .nn,
+html.dark .chroma .nd,
+html.dark .chroma .nt,
+html.dark .chroma .ne,
+html.dark .chroma .nb,
+html.dark .chroma .bp,
+html.dark .chroma .no,
+html.dark .chroma .py {
+  color: #c084fc;
+}
+html.dark .chroma .nv,
+html.dark .chroma .vc,
+html.dark .chroma .vg,
+html.dark .chroma .vi,
+html.dark .chroma .vm,
+html.dark .chroma .nx,
+html.dark .chroma .l,
+html.dark .chroma .ld {
+  color: #e8d5e8;
+}
+html.dark .chroma .na,
+html.dark .chroma .nl {
+  color: #f0abfc;
+}
+html.dark .chroma .o,
+html.dark .chroma .ow,
+html.dark .chroma .p {
+  color: #cbb2cb;
+}
+html.dark .chroma .gd,
+html.dark .chroma .gr,
+html.dark .chroma .gt {
+  color: #fb7185;
+}
+html.dark .chroma .err {
+  color: #ffd6de;
+  background-color: #4c0519;
+}
+html.dark .chroma .ln {
+  color: #755f75;
+}

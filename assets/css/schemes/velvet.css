@@ -1,0 +1,37 @@
+/* Velvet — fuchsia/crimson/violet on purple-black (velvet-chains palette) */
+:root {
+  --color-neutral: 232, 213, 232;
+  /* Lavender-white -> purple-black */
+  --color-neutral-50: 250, 245, 255;
+  --color-neutral-100: 243, 232, 255;
+  --color-neutral-200: 232, 213, 232;
+  --color-neutral-300: 203, 178, 203;
+  --color-neutral-400: 157, 130, 157;
+  --color-neutral-500: 117, 95, 117;
+  --color-neutral-600: 74, 55, 74;
+  --color-neutral-700: 43, 25, 43;
+  --color-neutral-800: 26, 14, 26;
+  --color-neutral-900: 10, 0, 5;
+  /* Fuchsia — #d946ef */
+  --color-primary-50: 253, 245, 255;
+  --color-primary-100: 250, 232, 255;
+  --color-primary-200: 245, 208, 254;
+  --color-primary-300: 240, 171, 252;
+  --color-primary-400: 232, 121, 249;
+  --color-primary-500: 217, 70, 239;
+  --color-primary-600: 192, 38, 211;
+  --color-primary-700: 162, 28, 175;
+  --color-primary-800: 134, 25, 143;
+  --color-primary-900: 112, 26, 117;
+  /* Crimson — #be123c */
+  --color-secondary-50: 255, 241, 242;
+  --color-secondary-100: 255, 228, 230;
+  --color-secondary-200: 254, 205, 211;
+  --color-secondary-300: 253, 164, 175;
+  --color-secondary-400: 251, 113, 133;
+  --color-secondary-500: 244, 63, 94;
+  --color-secondary-600: 190, 18, 60;
+  --color-secondary-700: 159, 18, 57;
+  --color-secondary-800: 136, 19, 55;
+  --color-secondary-900: 76, 5, 25;
+}

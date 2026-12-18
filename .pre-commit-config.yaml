@@ -1,0 +1,91 @@
+# Pre-commit: `pre-commit install` once per clone. Hook revisions are
+# bumped by Renovate (config:recommended + :enablePreCommit).
+#
+# Hook order matters: fixers (whitespace, prettier) run first, gates
+# (markdownlint) after, editorconfig-checker last so it validates the
+# final result.
+#
+# Deliberately NOT adopted from the other repos: vale. The 29 recovered
+# guides are frozen period content (see their 'kept as originally
+# published' policy) — a prose linter would demand hundreds of edits to
+# text we agreed not to rewrite.
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      # Fixers first
+      - id: trailing-whitespace
+        # Two trailing spaces are a Markdown hard line break; preserve them
+        # so this agrees with the Markdown below instead of silently
+        # deleting intentional breaks.
+        args: [--markdown-linebreak-ext=md]
+      - id: end-of-file-fixer
+      - id: mixed-line-ending
+        args: [--fix=lf]
+      - id: fix-byte-order-marker
+      # Gates
+      - id: check-merge-conflict
+      # Cased URLs matter: the site publishes case-sensitive paths
+      # (/how-to/GIT/) built on a case-insensitive macOS filesystem.
+      - id: check-case-conflict
+      - id: check-executables-have-shebangs
+      - id: check-shebang-scripts-are-executable
+      # TOML parsers reject duplicate keys outright — guards config/_default
+      # against the duplicate-key class of bug that broke the build once.
+      - id: check-toml
+      - id: check-yaml
+      - id: check-added-large-files
+        args: [--maxkb=1024]
+      - id: detect-private-key
+
+  # Secrets beyond PEM private keys: tokens, API keys, high-entropy
+  # strings. The CV publishes public key *fingerprints*, which are not
+  # findings.
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+
+  # Lints .github/workflows/. Builds from source with Go, which this
+  # repo's toolchain provides.
+  - repo: https://github.com/rhysd/actionlint
+    rev: v1.7.12
+    hooks:
+      - id: actionlint
+
+  # Prettier is pinned directly instead of pre-commit/mirrors-prettier:
+  # that mirror's stable tags stop at 3.1.0 (2023) and newer tags are
+  # 4.0 alphas. Bump prettier@ below to update.
+  - repo: local
+    hooks:
+      - id: prettier
+        name: prettier
+        entry: prettier --write --ignore-unknown
+        language: node
+        types_or:
+          - markdown
+          - yaml
+          - json
+        additional_dependencies: ["prettier@3.10.3"]
+
+  - repo: https://github.com/DavidAnson/markdownlint-cli2
+    rev: v0.24.2
+    hooks:
+      - id: markdownlint-cli2
+
+  - repo: https://github.com/editorconfig-checker/editorconfig-checker
+    rev: v4.0.2
+    hooks:
+      - id: editorconfig-checker
+
+  # Ruff for the two asset-generator scripts only; there is no other
+  # Python in the repo.
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
+    hooks:
+      - id: ruff-check
+        args: [--fix, --exit-non-zero-on-fix]
+        files: ^scripts/.*\.py$
+      - id: ruff-format
+        files: ^scripts/.*\.py$

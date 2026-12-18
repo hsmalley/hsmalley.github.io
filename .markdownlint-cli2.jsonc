@@ -1,0 +1,42 @@
+{
+  "config": {
+    "default": true,
+    // Prose is not rewrapped (prettier proseWrap: preserve), so line
+    // length is not a Markdown concern.
+    "MD013": false,
+    // Duplicate headings are intentional across sibling sections of
+    // reference-style guides (one "Step 1" per post, repeated "Notes"...).
+    "MD024": { "siblings_only": true },
+    // Recovered guides: headings and fences inside admonition blockquotes
+    // legitimately sit adjacent to other blocks — spacing here is a
+    // content-refresh concern, not a style gate (same disables as
+    // velvet-chains for content-heavy repos; posts are frozen period
+    // content).
+    "MD022": false,
+    "MD031": false,
+    "MD032": false,
+    // Recovered guides use bare ``` fences; language tags are a
+    // content-refresh concern.
+    "MD040": false,
+    // cv.md deliberately uses <br> line breaks from the source CV.
+    "MD033": false,
+    // Two admonition blocks back-to-back (blank line between) are two
+    // separate Hugo alerts; MD028 exists for renderers that merge them.
+    "MD028": false,
+    // 2-space list markers are CommonMark-legal and the house style of
+    // the recovered content; purely cosmetic.
+    "MD030": false,
+    // `$ ` prompt prefixes in command blocks are the house style; whether
+    // a block also shows output varies per example.
+    "MD014": false,
+    // Bold full-line callouts (**NOTE: ...**) in recovered content are
+    // deliberate emphasis, not headings.
+    "MD036": false
+  },
+  "ignores": [
+    // The homepage front matter carries cascade/aliases, not a title —
+    // its heading comes from the profile layout (site author block),
+    // so a first-line h1 would duplicate the rendered name.
+    "content/_index.md"
+  ]
+}

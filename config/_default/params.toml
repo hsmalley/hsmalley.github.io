@@ -1,0 +1,35 @@
+# -- Theme Options --
+colorScheme = "velvet"
+defaultAppearance = "dark"
+autoSwitchAppearance = false
+
+enableA11y = true
+enableSearch = true
+enableCodeCopy = true
+enableStructuredBreadcrumbs = true
+
+mainSections = ["how-to"]
+
+highlightCurrentMenuArea = true
+smartTOC = true
+
+[header]
+  layout = "floating"
+
+[footer]
+  showAppearanceSwitcher = false
+
+[homepage]
+  layout = "profile"
+  showRecent = true
+  showRecentItems = 6
+  showMoreLink = true
+  showMoreLinkText = "See all how-tos"
+  showMoreLinkDest = "/how-to/"
+
+[article]
+  showAuthor = false
+  showTableOfContents = true
+
+[list]
+  showSummary = true

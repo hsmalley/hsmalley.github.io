@@ -1,0 +1,10 @@
+# Generated output and vendored theme — never format
+public/
+resources/
+themes/
+# Binary assets
+static/fonts/
+*.woff2
+*.png
+*.jpg
+*.ico

@@ -1,3 +1,61 @@
 {
-  "$schema": "https://docs.renovatebot.com/renovate-schema.json"
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":dependencyDashboard",
+    ":enablePreCommit",
+    ":timezone(America/New_York)",
+    "helpers:pinGitHubActionDigests"
+  ],
+  "labels": ["dependencies"],
+  "prConcurrentLimit": 5,
+  "schedule": ["before 6am on Monday"],
+  "minimumReleaseAge": "1 day",
+  "vulnerabilityAlerts": {
+    "automerge": true,
+    "automergeType": "pr"
+  },
+  "customManagers": [
+    {
+      "description": "Hugo version pinned in the build workflow",
+      "customType": "regex",
+      "managerFilePatterns": ["/^\\.github/workflows/[a-z-]+\\.yml$/"],
+      "matchStrings": ["hugo-version: \"(?<currentValue>[0-9.]+)\""],
+      "datasourceTemplate": "github-releases",
+      "depNameTemplate": "gohugoio/hugo"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "One grouped PR for routine action bumps; majors stay separate and reviewable",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "github-actions",
+      "addLabels": ["ci"],
+      "automerge": true
+    },
+    {
+      "description": "One grouped PR for routine pre-commit hook bumps",
+      "matchManagers": ["pre-commit"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "pre-commit hooks",
+      "automerge": true
+    },
+    {
+      "description": "Blowfish theme: minor/patch bumps ride CI and merge themselves; majors can change layouts and get dashboard approval",
+      "matchManagers": ["git-submodules"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "blowfish theme",
+      "addLabels": ["theme"],
+      "automerge": true
+    },
+    {
+      "description": "Theme majors change template APIs — review before merging",
+      "matchManagers": ["git-submodules"],
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true,
+      "automerge": false,
+      "addLabels": ["theme"]
+    }
+  ]
 }
