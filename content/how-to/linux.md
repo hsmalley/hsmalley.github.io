@@ -166,7 +166,7 @@ If you're having problems you can use the `--workers` flag to set the number wor
 >
 > [Redhat Monitoring and managing system status and performance](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html-single/monitoring_and_managing_system_status_and_performance/index#doc-wrapper)
 >
-> [PDF - Redhat Monitoring and managing system status and performance.pdf](obsidian://open?vault=Notes&file=Attachments%2Fred_hat_enterprise_linux-8-monitoring_and_managing_system_status_and_performance-en-us.pdf)
+> PDF - Redhat Monitoring and managing system status and performance.pdf (local copy, not published)
 
 ## Security
 
@@ -174,7 +174,7 @@ Harding the boxes
 
 > [!info]
 >
-> [PDF - Redhat Enterprise Linux 8 Security Hardening.pdf](obsidian://open?vault=Notes&file=Attachments%2Fred_hat_enterprise_linux-8-security_hardening-en-us.pdf)\
+> PDF - Redhat Enterprise Linux 8 Security Hardening.pdf (local copy, not published)\
 > [\## NIST National Checklist for Red Hat Enterprise Linux 8.x](https://ncp.nist.gov/checklist/909)
 
 ## IO

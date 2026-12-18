@@ -178,7 +178,8 @@ th {
 
 /* --- Admonitions: velvet callout palette ---
    note = violet, info/success/... = Miami aqua, warning/tip/... = fuchsia, danger/... = crimson */
-:root {
+:root,
+html.dark {
   --adm-note-bg: rgba(147, 51, 234, 0.1);
   --adm-note-border: #9333ea;
   --adm-note-text: #f3e8ff;
@@ -248,4 +249,253 @@ th {
 
 ::-webkit-scrollbar-thumb:hover {
   background: linear-gradient(180deg, #be123c, #d946ef 50%, #2de2e6);
+}
+
+/* --- Chroma syntax: velvet + Miami tokens ---
+   (overrides Blowfish's hardcoded GitHub-light palette, which ships
+   dark-red keywords on our black backgrounds) */
+.chroma .c,
+.chroma .cm,
+.chroma .cp,
+.chroma .cpf,
+.chroma .cs,
+.chroma .ch {
+  color: #9d829d;
+  font-style: italic;
+}
+.chroma .gp,
+.chroma .gu {
+  color: #9d829d;
+}
+.chroma .gh {
+  color: #f3e8ff;
+  font-weight: 600;
+}
+.chroma .k,
+.chroma .kc,
+.chroma .kd,
+.chroma .kn,
+.chroma .kp,
+.chroma .kr,
+.chroma .kt {
+  color: #d946ef;
+}
+.chroma .s,
+.chroma .sa,
+.chroma .sb,
+.chroma .sc,
+.chroma .sd,
+.chroma .sh,
+.chroma .si,
+.chroma .sr,
+.chroma .ss,
+.chroma .sx,
+.chroma .dl,
+.chroma .gi {
+  color: #2de2e6;
+}
+.chroma .se {
+  color: #ff7f50;
+}
+.chroma .m,
+.chroma .mb,
+.chroma .mf,
+.chroma .mh,
+.chroma .mi,
+.chroma .mo,
+.chroma .il {
+  color: #ff7f50;
+}
+.chroma .nf,
+.chroma .fm {
+  color: #ff6b9d;
+}
+.chroma .nc,
+.chroma .nn,
+.chroma .nd,
+.chroma .nt,
+.chroma .ne,
+.chroma .nb,
+.chroma .bp,
+.chroma .no,
+.chroma .py {
+  color: #c084fc;
+}
+.chroma .nv,
+.chroma .vc,
+.chroma .vg,
+.chroma .vi,
+.chroma .vm,
+.chroma .nx,
+.chroma .l,
+.chroma .ld {
+  color: #e8d5e8;
+}
+.chroma .na,
+.chroma .nl {
+  color: #f0abfc;
+}
+.chroma .o,
+.chroma .ow,
+.chroma .p {
+  color: #cbb2cb;
+}
+.chroma .gd,
+.chroma .gr,
+.chroma .gt {
+  color: #fb7185;
+}
+.chroma .err {
+  color: #ffd6de;
+  background-color: #4c0519;
+}
+.chroma .ln {
+  color: #755f75;
+}
+
+/* --- Responsiveness: code, tables, long tokens --- */
+pre {
+  width: 100%;
+}
+
+.prose :where(p, li) code {
+  overflow-wrap: anywhere;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* anything still wider than the viewport must not drag the page sideways */
+body {
+  overflow-x: clip;
+}
+
+/* Blowfish wraps every code block in .highlight-wrapper with overflow:hidden,
+   which clips the fuchsia cage glow and swallows any line the inner pre
+   fails to scroll — let the wrapper breathe, the pre handles scrolling */
+.highlight-wrapper {
+  overflow: visible;
+  box-shadow: none;
+}
+
+@media (max-width: 768px) {
+  pre {
+    padding: 1.25rem 1rem;
+    border-width: 1px;
+  }
+  .prose table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+/* Chroma: outrank Blowfish's html.dark-scoped GitHub palette (same
+   specificity, our bundle order wins) — without this prefix their
+   html.dark .chroma rules beat the velvet palette above */
+html.dark .chroma .c,
+html.dark .chroma .cm,
+html.dark .chroma .cp,
+html.dark .chroma .cpf,
+html.dark .chroma .cs,
+html.dark .chroma .ch,
+html.dark .chroma .gp,
+html.dark .chroma .gu {
+  color: #9d829d;
+  font-style: normal;
+}
+html.dark .chroma .c,
+html.dark .chroma .cm,
+html.dark .chroma .cp,
+html.dark .chroma .cpf,
+html.dark .chroma .cs,
+html.dark .chroma .ch {
+  font-style: italic;
+}
+html.dark .chroma .gh {
+  color: #f3e8ff;
+  font-weight: 600;
+}
+html.dark .chroma .k,
+html.dark .chroma .kc,
+html.dark .chroma .kd,
+html.dark .chroma .kn,
+html.dark .chroma .kp,
+html.dark .chroma .kr,
+html.dark .chroma .kt {
+  color: #d946ef;
+}
+html.dark .chroma .s,
+html.dark .chroma .sa,
+html.dark .chroma .sb,
+html.dark .chroma .sc,
+html.dark .chroma .sd,
+html.dark .chroma .sh,
+html.dark .chroma .si,
+html.dark .chroma .sr,
+html.dark .chroma .ss,
+html.dark .chroma .sx,
+html.dark .chroma .dl,
+html.dark .chroma .gi {
+  color: #2de2e6;
+}
+html.dark .chroma .se {
+  color: #ff7f50;
+}
+html.dark .chroma .m,
+html.dark .chroma .mb,
+html.dark .chroma .mf,
+html.dark .chroma .mh,
+html.dark .chroma .mi,
+html.dark .chroma .mo,
+html.dark .chroma .il {
+  color: #ff7f50;
+}
+html.dark .chroma .nf,
+html.dark .chroma .fm {
+  color: #ff6b9d;
+}
+html.dark .chroma .nc,
+html.dark .chroma .nn,
+html.dark .chroma .nd,
+html.dark .chroma .nt,
+html.dark .chroma .ne,
+html.dark .chroma .nb,
+html.dark .chroma .bp,
+html.dark .chroma .no,
+html.dark .chroma .py {
+  color: #c084fc;
+}
+html.dark .chroma .nv,
+html.dark .chroma .vc,
+html.dark .chroma .vg,
+html.dark .chroma .vi,
+html.dark .chroma .vm,
+html.dark .chroma .nx,
+html.dark .chroma .l,
+html.dark .chroma .ld {
+  color: #e8d5e8;
+}
+html.dark .chroma .na,
+html.dark .chroma .nl {
+  color: #f0abfc;
+}
+html.dark .chroma .o,
+html.dark .chroma .ow,
+html.dark .chroma .p {
+  color: #cbb2cb;
+}
+html.dark .chroma .gd,
+html.dark .chroma .gr,
+html.dark .chroma .gt {
+  color: #fb7185;
+}
+html.dark .chroma .err {
+  color: #ffd6de;
+  background-color: #4c0519;
+}
+html.dark .chroma .ln {
+  color: #755f75;
 }

@@ -33,6 +33,7 @@ disableImageOptimization = false
   showRecentItems = 6
   showMoreLink = true
   showMoreLinkText = "See all posts"
+  showMoreLinkDest = "/blog/"
 
 [article]
   showDate = true
