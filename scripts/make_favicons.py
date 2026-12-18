@@ -3,9 +3,9 @@
 from PIL import Image, ImageDraw, ImageFont
 
 BG = (5, 0, 2, 255)  # near-black
-STOPS = [  # diagonal fuchsia -> violet -> crimson
-    (0.0, (217, 70, 239)),
-    (0.5, (147, 51, 234)),
+STOPS = [  # diagonal aqua -> fuchsia -> crimson
+    (0.0, (45, 226, 230)),
+    (0.5, (217, 70, 239)),
     (1.0, (190, 18, 60)),
 ]
 BOLD = "/System/Library/Fonts/Supplemental/Arial Bold.ttf"
