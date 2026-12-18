@@ -1,5 +1,6 @@
 ---
 title: "Linux"
+description: "Linux notes from the field: swap accounting, block device care, and day-to-day admin tasks."
 date: 2023-03-20
 url: "/how-to/Linux/"
 tags: ["linux"]

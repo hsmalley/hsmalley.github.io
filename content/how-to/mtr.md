@@ -1,5 +1,6 @@
 ---
 title: "MTR Testing Connections… for Fun and Profit?"
+description: "Using MTR to test network paths — what ICMP packet loss really means and how to read the results."
 date: 2023-03-24
 url: "/how-to/MTR/"
 tags: ["mtr", "networking"]

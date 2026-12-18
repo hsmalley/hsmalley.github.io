@@ -1,5 +1,6 @@
 ---
 title: "VIM (and VI)"
+description: "VIM and vi quick reference: the essential quit, write, and force-quit commands."
 date: 2023-03-20
 url: "/how-to/VIM/"
 tags: ["vim"]

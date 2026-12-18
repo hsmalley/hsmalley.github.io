@@ -1,5 +1,6 @@
 ---
 title: "TLS Cert Creation"
+description: "Create a CSR, sign it with your CA, and verify certificate/key pairs using OpenSSL."
 date: 2023-09-29
 url: "/how-to/TLS/"
 tags: ["tls"]

@@ -1,5 +1,6 @@
 ---
 title: "MacOS"
+description: "macOS terminal notes, including sudo authentication with Touch ID."
 date: 2023-10-07
 url: "/how-to/macOS/"
 tags: ["macos"]

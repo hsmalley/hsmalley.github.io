@@ -1,5 +1,6 @@
 ---
 title: "RPI"
+description: "Raspberry Pi setup notes, including zram-based swap."
 date: 2024-02-08
 url: "/how-to/RPI/"
 ---

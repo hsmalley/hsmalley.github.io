@@ -1,5 +1,6 @@
 ---
 title: "MD Raid Devices"
+description: "Checking and managing software RAID on Linux with mdadm and /proc/mdstat."
 date: 2023-03-20
 url: "/how-to/MDRAID/"
 tags: ["linux", "mdraid"]
