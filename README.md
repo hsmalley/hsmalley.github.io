@@ -1,5 +1,25 @@
 # hsmalley.github.io
 
-Just a simple site using mkdocs and gh-pages
+Personal site and portfolio for Hugh Smalley — a [Hugo](https://gohugo.io)
+site themed with [Blowfish](https://blowfish.page/), built by GitHub Actions
+and published to GitHub Pages.
 
-Also deployed on cloudflare pages & _IPFS_. So technically it's **web3** compatible...
+- **Content:** `content/how-to/` (guides) and `content/cv.md` (résumé)
+- **Look:** velvet scheme in `assets/css/schemes/velvet.css`, everything
+  else in `assets/css/custom.css` — dark-only, self-hosted fonts
+- **Theme:** [Blowfish](https://github.com/nunocoracao/blowfish) as a git
+  submodule in `themes/blowfish`
+
+## Develop locally
+
+```sh
+brew install hugo
+hugo server            # http://localhost:1313
+```
+
+## Regenerate generated assets
+
+```sh
+python3 scripts/make_card.py       # social card -> static/img/social-card.png
+python3 scripts/make_favicons.py   # favicon set -> static/
+```

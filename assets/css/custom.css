@@ -251,108 +251,6 @@ html.dark {
   background: linear-gradient(180deg, #be123c, #d946ef 50%, #2de2e6);
 }
 
-/* --- Chroma syntax: velvet + Miami tokens ---
-   (overrides Blowfish's hardcoded GitHub-light palette, which ships
-   dark-red keywords on our black backgrounds) */
-.chroma .c,
-.chroma .cm,
-.chroma .cp,
-.chroma .cpf,
-.chroma .cs,
-.chroma .ch {
-  color: #9d829d;
-  font-style: italic;
-}
-.chroma .gp,
-.chroma .gu {
-  color: #9d829d;
-}
-.chroma .gh {
-  color: #f3e8ff;
-  font-weight: 600;
-}
-.chroma .k,
-.chroma .kc,
-.chroma .kd,
-.chroma .kn,
-.chroma .kp,
-.chroma .kr,
-.chroma .kt {
-  color: #d946ef;
-}
-.chroma .s,
-.chroma .sa,
-.chroma .sb,
-.chroma .sc,
-.chroma .sd,
-.chroma .sh,
-.chroma .si,
-.chroma .sr,
-.chroma .ss,
-.chroma .sx,
-.chroma .dl,
-.chroma .gi {
-  color: #2de2e6;
-}
-.chroma .se {
-  color: #ff7f50;
-}
-.chroma .m,
-.chroma .mb,
-.chroma .mf,
-.chroma .mh,
-.chroma .mi,
-.chroma .mo,
-.chroma .il {
-  color: #ff7f50;
-}
-.chroma .nf,
-.chroma .fm {
-  color: #ff6b9d;
-}
-.chroma .nc,
-.chroma .nn,
-.chroma .nd,
-.chroma .nt,
-.chroma .ne,
-.chroma .nb,
-.chroma .bp,
-.chroma .no,
-.chroma .py {
-  color: #c084fc;
-}
-.chroma .nv,
-.chroma .vc,
-.chroma .vg,
-.chroma .vi,
-.chroma .vm,
-.chroma .nx,
-.chroma .l,
-.chroma .ld {
-  color: #e8d5e8;
-}
-.chroma .na,
-.chroma .nl {
-  color: #f0abfc;
-}
-.chroma .o,
-.chroma .ow,
-.chroma .p {
-  color: #cbb2cb;
-}
-.chroma .gd,
-.chroma .gr,
-.chroma .gt {
-  color: #fb7185;
-}
-.chroma .err {
-  color: #ffd6de;
-  background-color: #4c0519;
-}
-.chroma .ln {
-  color: #755f75;
-}
-
 /* --- Responsiveness: code, tables, long tokens --- */
 pre {
   width: 100%;
@@ -400,19 +298,13 @@ html.dark .chroma .cm,
 html.dark .chroma .cp,
 html.dark .chroma .cpf,
 html.dark .chroma .cs,
-html.dark .chroma .ch,
+html.dark .chroma .ch {
+  color: #9d829d;
+  font-style: italic;
+}
 html.dark .chroma .gp,
 html.dark .chroma .gu {
   color: #9d829d;
-  font-style: normal;
-}
-html.dark .chroma .c,
-html.dark .chroma .cm,
-html.dark .chroma .cp,
-html.dark .chroma .cpf,
-html.dark .chroma .cs,
-html.dark .chroma .ch {
-  font-style: italic;
 }
 html.dark .chroma .gh {
   color: #f3e8ff;

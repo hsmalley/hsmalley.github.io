@@ -6,8 +6,6 @@ copyright = "Copyright © 2023-2026 Hugh Smalley"
 enableRobotsTXT = true
 enableEmoji = true
 summaryLength = 30
-buildDrafts = false
-buildFuture = false
 
 [pagination]
   pagerSize = 10
@@ -17,9 +15,6 @@ buildFuture = false
 
 [taxonomies]
   tag = "tags"
-  category = "categories"
-  author = "authors"
-  series = "series"
 
 [outputs]
   home = ["HTML", "RSS", "JSON"]
