@@ -6,44 +6,46 @@ url: "/how-to/RPI/"
 ---
 
 ```bash
-#!/bin/bash  
-cores=$(nproc --all)  
-modprobe zram num_devices=$cores  
+#!/bin/bash
+cores=$(nproc --all)
+modprobe zram num_devices=$cores
 
-swapoff -a  
+swapoff -a
 
-totalmem=`free | grep -e "^Mem:" | awk '{print $2}'`  
+totalmem=`free | grep -e "^Mem:" | awk '{print $2}'`
 
-disk_size=$(( ($totalmem / $cores)* 250 * 3 ))  
+disk_size=$(( ($totalmem / $cores)* 250 * 3 ))
 
-mem=$(( ($totalmem / $cores)* 250 ))  
-#disc=$(($mem/3))  
+mem=$(( ($totalmem / $cores)* 250 ))
+#disc=$(($mem/3))
 
-echo "Start"  
-echo $mem  
-echo $disk_size  
+echo "Start"
+echo $mem
+echo $disk_size
 
-core=0  
-while [ $core -lt $cores ]; do  
- echo lz4> /sys/block/zram$core/comp_algorithm  
- echo $mem > /sys/block/zram$core/mem_limit  
- echo $disk_size > /sys/block/zram$core/disksize  
- mkswap /dev/zram$core  
- swapon -p 5 /dev/zram$core  
- sysctl vm.swappiness=10  
- #was 5  
- let core=core+1  
+core=0
+while [ $core -lt $cores ]; do
+ echo lz4> /sys/block/zram$core/comp_algorithm
+ echo $mem > /sys/block/zram$core/mem_limit
+ echo $disk_size > /sys/block/zram$core/disksize
+ mkswap /dev/zram$core
+ swapon -p 5 /dev/zram$core
+ sysctl vm.swappiness=10
+ #was 5
+ let core=core+1
 done
 ```
+
 ```bash
-[Unit]  
-Description=Create ZramSwap  
+[Unit]
+Description=Create ZramSwap
 
-[Service]  
-Type=oneshot  
-ExecStart=/root/zram.sh  
+[Service]
+Type=oneshot
+ExecStart=/root/zram.sh
 
-[Install]  
+[Install]
 WantedBy=multi-user.target
 ```
+
 <https://docs.k0sproject.io/v1.23.6+k0s.2/raspberry-pi4/>

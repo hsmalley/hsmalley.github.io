@@ -59,6 +59,7 @@ networks:
           ip_range: "10.10.10.10/24"
           gateway: "10.10.10.1"
 ```
+
 ### The Changes
 
 So there's a few things that differ from the documentation mostly because I'm using macvlan rather than a bridge. This means I don't have to worry about any of the ports and their mappings. It's a damn mess and podman doesn't like dealing with them. I suspect docker has a problem too.
@@ -94,23 +95,25 @@ If for some reason you're feeling spicy you can enable dhcp by removing the `ipv
 > ```bash
 > podman inspect steamos --format "{{.NetworkSettings.Networks.steamos_vlan}}"
 > ```
+>
 > [!example]
 >
 > FROM
 >
 > ```json
->     "ipam_options": {  
->          "driver": "host-local"  
+>     "ipam_options": {
+>          "driver": "host-local"
 >     }
 > ```
 >
 > TO
 >
 > ```json
->     "ipam_options": {  
->          "driver": "dhcp"  
+>     "ipam_options": {
+>          "driver": "dhcp"
 >     }
 > ```
+>
 > [!info]
 >
 > <https://games-on-whales.github.io/>
@@ -122,11 +125,13 @@ Flatpak:
 ```
 printf "%s" "unShaderBackgroundProcessingThreads $(nproc)" | tee $HOME/.var/app/com.valvesoftware.Steam/data/Steam/steam_dev.cfg
 ```
+
 Distro:
 
 ```
 printf "%s" "unShaderBackgroundProcessingThreads $(nproc)" | tee $HOME/.local/share/Steam/steam_dev.cfg
 ```
+
 > [!info]
 >
 > <https://youtu.be/F-ffYldeJaE>

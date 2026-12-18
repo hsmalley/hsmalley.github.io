@@ -16,6 +16,7 @@ git clone https://github.com/gpakosz/.tmux.git
 ln -s -f .tmux/.tmux.conf
 cp .tmux/.tmux.conf.local .
 ```
+
 However if you can not for whatever reason vanilla tmux and oh-my-tmux share almost all the same keybindings.
 
 ### Starting Tmux
@@ -26,6 +27,7 @@ New Session
 tmux
 tmux new -s myname # New Named Session
 ```
+
 Joining a Session
 
 ```bash
@@ -33,11 +35,13 @@ tmux ls # List the sessions
 tmux -a X # X is the session number
 tmux -a -t myname # Join a session by name
 ```
+
 Ending a Session
 
 ```bash
 tmux kill-session -t myname
 ```
+
 ## Using TMUX
 
 In tmux, you have to prefix `ctrl+b` each command you do. That way it knows when you're giving tmux a command vs just typing out something.
@@ -81,6 +85,7 @@ t  big clock
 ?  list shortcuts
 :  prompt
 ```
+
 > [!info]
 >
 > - [Move window to pane](http://unix.stackexchange.com/questions/14300/tmux-move-window-to-pane)
@@ -103,6 +108,7 @@ Prerequisites: have `reptyr` and `tmux`/`screen` installed; you'll be able t
     ```
     [1]+ 11475 Stopped (signal) yourprocessname
     ```
+
 4.  Disown the job from the current parent (shell) with `disown yourprocessname`
 
 5.  Start `tmux` (preferred), or `screen`.
@@ -112,6 +118,7 @@ Prerequisites: have `reptyr` and `tmux`/`screen` installed; you'll be able t
     ```
     reptyr 11475
     ```
+
 7.  Now you can detach the multiplexer (default Ctrl+B, D for `tmux`, or Ctrl+A, D for `screen`), and disconnect SSH while your process continues in `tmux`/`screen`.
 
 8.  Later when you connect with SSH again, you can then attach to your multiplexer (e.g. `tmux attach`).

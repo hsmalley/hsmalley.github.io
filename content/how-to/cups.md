@@ -36,4 +36,5 @@ Here's my jinja template:
 </service>
 </service-group>
 ```
+
 Now restart Avahi (and enable ipp on firewalld) and enjoy having CUPS enabled AirPrint printer even if it's a 25 year old laser printer like mine.

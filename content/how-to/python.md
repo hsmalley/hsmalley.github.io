@@ -12,16 +12,18 @@ MacOS
 cd /Applications/Python\ 3.11/
 ./Install\ Certificates.command
 ```
+
 AND/OR
 
 ```
 pip install -U certifi
 ```
+
 <https://stackoverflow.com/questions/40684543/how-to-make-python-use-ca-certificates-from-mac-os-truststore>
 
 \`\`\`python
 
-# Mostly derived from https://www.misterpki.com/python-get-ssl-certificate/
+## Mostly derived from <https://www.misterpki.com/python-get-ssl-certificate/>
 
 class ServerSSLCertificate:\
    """\

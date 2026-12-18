@@ -15,6 +15,7 @@ nmcli connection modify eno1 ipv6.addr-gen-mode eui64
 nmcli connection modify eno1 ipv6.token ::dead:beaf
 systemctl restart NetworkManager.service
 ```
+
 Keep in mind that `eno1` is the name of the connection profile, which is typically named after the interface. So if you have a different interface/profile name you'll need to change it match that.
 
 Another thing to take notice of is that eui64 is not compatible with global privacy mode. So this isn't something that you would want to enabled on something like your laptop/desktop that you're browsing the internet/gaming/etc. Unless you know what you're doing and/or want that. YMMV / Caveat Emptor / Yadda yadda…

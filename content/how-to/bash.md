@@ -7,6 +7,7 @@ tags: ["bash"]
 ---
 
 .-
+
 ## Bash File Testing
 
 ```
@@ -27,6 +28,7 @@ tags: ["bash"]
 -w filename - Check if file is writable
 -x filename - Check if file is executable
 ```
+
 [Bash Shell CGI (yolinux.com)](http://www.yolinux.com/TUTORIALS/BashShellCgi.html)
 
 ### Quick Tests in Scripts
@@ -38,11 +40,13 @@ If you need to test something and have a single action taken then you can avoid 
 [[ -d /dir/path/here ]] || mkdir -p /dir/path/here
 [[ -L /link/path/here ]] || ln -s /file/path/here /link/path/here
 ```
+
 These examples will take no action if true, so if they exist nothing happens. When they're false it will take the action on the other side of \|\|. You can do the inverse of it too by added a not (!) into in front of the test
 
 ```bash
 [[ ! -f /file/path/here ]] || rm -f /file/path/here
 ```
+
 So in this example if the file doesn't exist then it is true and nothing happens, otherwise the file is deleted if it does exist.
 
 ## Functions
@@ -68,6 +72,7 @@ picard-says() {
 echo "Picard says:"
 picard-says # This runs the function picard-says, which runs the others
 ```
+
 ## Template
 
 Here's a quick template to get your started
@@ -83,7 +88,7 @@ Here's a quick template to get your started
 
 foo=bar
 
-# PREP / PRE TASKS 
+# PREP / PRE TASKS
 
 cd "$HOME" || exit 1
 

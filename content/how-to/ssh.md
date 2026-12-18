@@ -15,6 +15,7 @@ tags: ["git", "ssh"]
 > ```bash
 > ssh-keygen -t ed25519 -C "userid and/or email here"
 > ```
+
 Once your key is created you should find it located in `~/.ssh` using the default options it the path would be `~/.ssh/id_ed25519` for the private key and `~/.ssh/id_ed25519.pub` for the public key.
 
 ### Putty
@@ -35,6 +36,7 @@ Once your key is created you should find it located in `~/.ssh` using the defaul
 > ```bash
 > puttygen -t ed25519 -C "userid and/or email here" -o putty_key.ppk
 > ```
+
 #### Extracting Keys
 
 To use your putty key on without putty you will need to extract the keys. Keep track of where you extra the key too and the file names created, you will need this information later. Also treat these keys like you would a password, they're sensitive information that needs to be protected.
@@ -48,6 +50,7 @@ To get your public key from your putty key you will need to extract it
 > ```bash
 > puttygen putty_key.ppk -O public-openssh -o putty_key.pub
 > ```
+
 ##### Private Key
 
 To get your private key from your putty key you will need to extract it
@@ -57,6 +60,7 @@ To get your private key from your putty key you will need to extract it
 > ```bash
 > puttygen putty_key.ppk -O private-openssh -o putty_key
 > ```
+
 #### Convert Openssh Key to Putty Key
 
 To convert an openssh key to putty key you will need the private key file as well as any passwords that may or may not be securing that key. This will most likely not apply to anyone unless they want to take an existing key and use in putty
@@ -66,6 +70,7 @@ To convert an openssh key to putty key you will need the private key file as wel
 > ```bash
 > puttygen id_ed25519 -o putty_key.ppk
 > ```
+
 ### TPM
 
 #### Getting Started
@@ -81,11 +86,13 @@ tpm2_ptool init
 tpm2_ptool addtoken --pid=1 --label=ssh --userpin=PASSWORDHERE --sopin=RECOVERYPASSWORDHERE
 tpm2_ptool addkey --label=ssh --userpin=PASSWORD --algorithm=ecc256
 ```
+
 #### Reading the Public Key
 
 ```
 ssh-keygen -D /usr/lib/x86_64-linux-gnu/libtpm2_pkcs11.so | tee ~/.ssh/id_tpm.pub
 ```
+
 Take the output from here and add that to the authorized keys file on whatever system you need to connect to.
 
 #### Using the TPM Key
@@ -96,6 +103,7 @@ You'll need to point ssh to the identiy file that is the tpm using `-I /usr/lib/
  Host *
    PKCS11Provider /usr/lib/x86_64-linux-gnu/libtpm2_pkcs11.so
 ```
+
 ## Using Your SSH Key
 
 To use your key, simply ssh to a server. It should instantly allow you in without prompting. Putty users will have to enter their user name depending on how they have their connection configured.
@@ -123,6 +131,7 @@ When you use agent forwarding it will allow your keys to be used on a remote sys
 >  StrictHostKeyChecking no
 >  ForwardAgent yes
 > ```
+
 `host *` says use these options on anything that matches. This is why we put it at the bottom of `~/.ssh/confg` because it works on a first match priceable. `compression yes` means that it will use compression, this is helpful for low-bandwidth connections and data transfers. `StrictHostKeyChecking no` says don't alert me to accept keys. Not a great idea for most things, but not something we can avoid with our current setup. `ForwardAgent yes` means that it will forward the ssh-agent to the destination connection. This is the main thing we want, the other options are helpful but not required.
 
 #### SSH Agent Forwarding via Sudo
@@ -135,6 +144,7 @@ This example forwards your agent, connects to a host, then drops you into root w
 ssh -A user@hostname
 sudo -E -s
 ```
+
 ### SSH Host Jumping
 
 To use another host as a jumpbox you have to use the `-J` flag. You can combine this with the `-A` to forward your agent too.
@@ -145,6 +155,7 @@ ssh -J user@jump-box user@destination-server
 # Jump from jumpbox to jumpbox2 to jumpbox3 to destination
 ssh -J user@jumpbox,user@jumpbox2,user@jumpbox3 user@destination
 ```
+
 If you're forwarding your agent and your public key is on the various servers you can jump to all of them adding the `-A` flag.
 
 ### Faster SSH
@@ -157,6 +168,7 @@ host *
   ControlPath ~/.ssh/sockets/%r@%h-%p
   ControlPersist 600
 ```
+
 This tells ssh to use a socket to reconnect to ssh and hold it open for 600 seconds. This is really helpful if you're bouncing around to different systems and have to reconnect to them. It can cause some problems if you're opening a lot of connections at once. In practice I've only hit a problem a handful of times though and I make A LOT of connections via ssh. So YMMV. If you have problems just remove, comment out, or place it on specific connections rather than all (`*`) connections
 
 ## SSH Key Signing
@@ -168,6 +180,7 @@ Now let's take a step further! How about signing files, data, etc? You can do th
 ```bash
 ssh-keygen -Y sign -f ~/.ssh/id_ed25519 -n file FILENAMEHERE
 ```
+
 So lets break this down `-Y sign` is telling it that you're going to sign something, then comes the path to your private key, next is the name space, since we're signing a file we tell it `-n file`.
 
 ### Verifying Data
@@ -177,6 +190,7 @@ Okay, so we signed a file, but how do we verify it?
 ```bash
 ssh-keygen -Y verify -f allowed_signers -I hugh.smalley@lexisnexisrisk.com -n file -s FILENAMEHERE.sig <FILENAMEHERE
 ```
+
 Just like signing `-Y verify` is telling it that we want to verify something. `-f allow_signers` is telling it the name of the file with the information to lookup public keys. Much like the authorized_keys file lets ssh know they's keys are allowed to connect.
 
 For example here's my keys in the allowed_signers file.
@@ -185,6 +199,7 @@ For example here's my keys in the allowed_signers file.
 hugh.smalley@lexisnexisrisk.com sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIPEroRTKtLMu9EXxFXXNm8bzA1w/c4v7gFKeFPXmHII1AAAABHNzaDo= Yubikey 5
 hugh.smalley@lexisnexisrisk.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFuAYj8uDz7o5qJzHrEohvfpX/RWBoqudHRoaD+6dR+X Macbook Pro
 ```
+
 The first section is a comma delineated list of identifiers eg email addresses. The next section is the type of key, eg ssh-ed25519, ssh-rsa, etc. Lastly the public key.
 
 To continue the `-I` says the name of the identity to check in the allowed_signers file.`-n file` is again the name space, `-s`is the signature file and `<FILENAMEHERE`is the file we're checking.
@@ -200,6 +215,7 @@ ssh_verify () {
   ssh-keygen -Y verify -f allowed_signers -I "${1}" -n file -s "${2}.sig" <"${2}"
 }
 ```
+
 ### Code Signing
 
 Now configure git so it knows about your signing key
@@ -208,16 +224,19 @@ Now configure git so it knows about your signing key
 git config --global gpg.format ssh
 git config --global user.signingkey "${HOME}/.ssh/id_ed25519.pub"
 ```
+
 Now when you commit on git add a -S to sign it!
 
 ```bash
 git commit -Sam "Adding, Signing, and Commenting!"
 ```
+
 If you want to skip adding the S then set:
 
 ```Shell
 git config --global commit.gpgsign true
 ```
+
 Now you can sign commits and other data with ssh!
 
 ## SSH Certificates
@@ -232,6 +251,7 @@ Enter same passphrase again:
 Your identification has been saved in host_ca.
 Your public key has been saved in host_ca.pub.
 ```
+
 This will create a private key file **host_ca** and a public key file **host_ca.pub**. The public key file can be used to verify certificates issued by the CA, while the private key file should be kept secure and only used by the CA to sign certificates¹².
 
 Source: Conversation with Bing, 5/3/2023\
@@ -246,11 +266,13 @@ To use the CA to sign certificates, you need to have the public keys of the host
 ```bash
 $ ssh-keygen -s ca_user_key -I user@example.com id_rsa.pub
 ```
+
 This will create a file named **id_rsa-cert.pub** that contains the user certificate. The certificate identity can be any alphanumeric value, but it is recommended to use the user name or host name for clarity²³. To sign a host's public key and create a host certificate, you need to add the **-h** option²³. For example:
 
 ```bash
 $ ssh-keygen -s ca_host_key -I host.example.com -h ssh_host_rsa_key.pub
 ```
+
 This will create a file named **ssh_host_rsa_key-cert.pub** that contains the host certificate.
 
 Source: Conversation with Bing, 5/3/2023\
@@ -263,11 +285,13 @@ To configure SSH to trust the CA, you need to copy the CA's public key to the ho
 ```bash
 $ echo "cert-authority $(cat host_ca.pub)" >> /etc/ssh/trusted_user_ca_keys
 ```
+
 This will tell the SSH server to trust any user certificate signed by the CA. For host authentication, you need to create or update a file named **/etc/ssh/ssh_known_hosts** on the SSH client and paste the CA's public key in it with a **@cert-authority** prefix⁵. For example:
 
 ```bash
 $ echo "@cert-authority *.example.com $(cat host_ca.pub)" >> /etc/ssh/ssh_known_hosts
 ```
+
 This will tell the SSH client to trust any host certificate signed by the CA for any host under the **example.com** domain.
 
 Source: Conversation with Bing, 5/3/2023\
@@ -282,16 +306,19 @@ To revoke a certificate issued by the CA, you need to add the certificate to a f
 ```bash
 RevokedKeys /etc/ssh/revoked_keys
 ```
+
 This will tell the SSH server to reject any authentication attempt using the revoked certificate¹. To test if a certificate has been revoked, you can use the **ssh-keygen** command with the **-Qf** option to query the revocation list for the presence of the certificate¹. For example:
 
 ```bash
 $ ssh-keygen -Qf /etc/ssh/revoked_keys id_rsa-cert.pub
 ```
+
 This will return either **id_rsa-cert.pub: revoked** or **id_rsa-cert.pub: valid** depending on the status of the certificate. Alternatively, you can revoke a CA certificate by changing the **cert-authority** directive to **revoke** in the **known_hosts** file¹. For example:
 
 ```bash
 @revoke *.example.com ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQC0g+ZTxC7weoIJLUafOgrm+h…
 ```
+
 This will tell the SSH client to reject any host certificate signed by the revoked CA for any host under the **example.com** domain.
 
 Source: Conversation with Bing, 5/3/2023\
@@ -311,6 +338,7 @@ For example, to sign a user's public key and create a user certificate that is v
 ```bash
 $ ssh-keygen -s ca_user_key -I darren -n darren -V +1h -z 1 -O no-agent-forwarding id_rsa.pub
 ```
+
 This will create a file named **id_rsa-cert.pub** that contains the user certificate with the specified options⁴.
 
 Source: Conversation with Bing, 5/3/2023\

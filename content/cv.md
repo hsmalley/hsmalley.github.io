@@ -4,8 +4,6 @@ description: "Résumé of Hugh Smalley — System Engineer, HPC & systems automa
 aliases: ["/resume/"]
 ---
 
-# Hugh Smalley
-
 System Engineer based in South Florida 🇺🇸 🏴󠁵󠁳󠁦󠁬󠁿
 
 [Email](mailto:hsmalley@duck.com) / [Website](https://hsmalley.github.io) / [LinkedIn](https://linkedin.com/in/hsmalley) / [Github](https://github.com/hsmalley)

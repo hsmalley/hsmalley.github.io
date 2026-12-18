@@ -23,6 +23,7 @@ Check to see if your nodes have the stuff needed to do intel quick sync
 ```bash
 kubectl get nodes -o=jsonpath="{range .items[*]}{.metadata.name}{'\n'}{' i915: '}{.status.allocatable.gpu\.intel\.com/i915}{'\n'}"
 ```
+
 > [!info]
 >
 > <https://kubernetes.io/docs/tasks/manage-gpus/scheduling-gpus/>\
@@ -37,6 +38,7 @@ This happens when the system you're running things doesn't have a resolv.conf or
 ```bash
 kubectl -n kube-system edit configmaps coredns -o yaml
 ```
+
 Then replace the section: `forward . /etc/resolv.conf` with something like `forward . 1.1.1.1`
 
 Now delete the CoreDNS Pods, or wait till the pods pickup the update.
@@ -61,6 +63,7 @@ First we need k0sctl, this will let us deploy the config pretty quickly to our n
 go install github.com/k0sproject/k0sctl@latest
 go install github.com/derailed/k9s@latest
 ```
+
 #### Deploying k0s via k0sctl
 
 Once you have that you'll need a config file, you can generate one with k0sctl or just use this one:
@@ -109,6 +112,7 @@ spec:
             ipvs:
               strictARP: true
 ```
+
 Since we'll be deploying metallb I've included strictARP for kubeproxy. This config will download the latest version of k0s onto the nodes and get them setup.
 
 You can deploy it and update your kube config by doing:
@@ -118,6 +122,7 @@ mkdir -p ~/.kube
 k0sctl apply --config k0sctl.yaml
 k0sctl kubeconfig --config k0sctl.yaml | tee ~/.kube/config
 ```
+
 I recommend you make an Ansible inventory file to help with deploying and fixing things.
 
 ```yaml
@@ -140,6 +145,7 @@ all:
         worker1:
         worker2:
 ```
+
 #### Fixing Your Messes
 
 If for someone reason you need to unfuck yourself if (when) you blow it up. Don't worry, it's easy to fix by just going to the nodes and running `k0s reset` and making sure the `/etc/k0s` and `/var/lib/k0s` dirs are removed. Then give it a reboot.
@@ -186,6 +192,7 @@ You can use this playbook to help automate things:
             force: true
           loop: "{{ k0s_paths }}"
 ```
+
 At this point you have a full cluster ready to go. You can deploy whatever you want to it, use it, abuse it, destroy it, etc.
 
 #### Helm Charts
@@ -285,6 +292,7 @@ Just because we're doing this hard way, doesn't mean we don't have to do things 
               - value: "{{ nfs_path }}"
           ignore_errors: true
 ```
+
 Give that some time to work though everything and come up. It's going to take a while. You can use `k9s` to monitor things in the mean time. Once everything is up and running for the most part we can move on.
 
 #### OpenEBS Configmap Edits
@@ -294,6 +302,7 @@ For my purposes openebs does not support lvm out of the box. So we need to tweak
 ```bash
 EDITOR=vim kubectl edit configmap -n openebs openebs-ndm-config -o yaml
 ```
+
 You'll want to remove `/dev/dm-` from the path-filter excludes.
 
 ```yaml
@@ -303,6 +312,7 @@ You'll want to remove `/dev/dm-` from the path-filter excludes.
         include: ""
         exclude: "/dev/loop,/dev/fd0,/dev/sr0,/dev/ram,/dev/md,/dev/rbd,/dev/zd"
 ```
+
 This will enable you to use lvm volumes. Though if you have attached raw disks, then you really shouldn't need this.
 
 #### Traefik Dashboard & Metallb Pools
@@ -327,6 +337,7 @@ metadata:
   name: metal-l2
   namespace: metallb-system
 ```
+
 ```yaml
 ---
 apiVersion: traefik.containo.us/v1alpha1
@@ -343,12 +354,14 @@ spec:
         - name: api@internal
           kind: TraefikService
 ```
+
 We can apply this with kubectl by doing
 
 ```bash
 kubectl apply -f metallb-pool.yaml
 kubectl apply -f traefik-dashboard.yaml
 ```
+
 Or we can stick theme of Ansible, because once we have it done in ansible, we can just add more without adding more work.
 
 ```yaml
@@ -377,6 +390,7 @@ Or we can stick theme of Ansible, because once we have it done in ansible, we ca
             state: present
             namespace: traefik
 ```
+
 At this point we have a basic cluster setup and you can start doing whatever you want!
 
 > [!info]

@@ -13,6 +13,7 @@ tags: ["svn"]
 > ```bash
 > export EDITOR=vim; export SVN_EDITOR=vim
 > ```
+
 ## Common SVN Commands
 
 ### Checking out a Repo
@@ -22,6 +23,7 @@ tags: ["svn"]
 > ```bash
 > svn co https://sams-fantasic-hams.io/repos/scripts
 > ```
+
 This will checkout the scripts directory the repos.
 
 ### Checking the Status
@@ -34,6 +36,7 @@ This will checkout the scripts directory the repos.
 > svn log
 > svn log --diff
 > ```
+
 With the above commands it will assume your current working directory as the path. You can use a file path such as `~/svn/scripts` you can also a URI like `file:///home/user/svn/scripts/file_or_dir_here` or `https://sams-fantasic-hams.io/repos/scripts/file_or_dir_here`
 
 When using `svn log` commands you should pipe it into `less` or `head` otherwise there will be a lot of information in your terminal
@@ -45,6 +48,7 @@ When using `svn log` commands you should pipe it into `less` or `head` otherwise
 > ```bash
 > svn commit -m "Commit Message Here"
 > ```
+
 ### Adding a New File
 
 > [!example]
@@ -52,6 +56,7 @@ When using `svn log` commands you should pipe it into `less` or `head` otherwise
 > ```bash
 > svn add NewFileHere
 > ```
+
 ### Creating a New Directory
 
 > [!example]
@@ -59,6 +64,7 @@ When using `svn log` commands you should pipe it into `less` or `head` otherwise
 > ```bash
 > svn mkdir NewDirHere
 > ```
+
 ### Removing a Data
 
 > [!example]
@@ -66,6 +72,7 @@ When using `svn log` commands you should pipe it into `less` or `head` otherwise
 > ```bash
 > svn rm DataToRemoveHere
 > ```
+
 ### Reverting Changes
 
 > [!example]
@@ -73,6 +80,7 @@ When using `svn log` commands you should pipe it into `less` or `head` otherwise
 > ```bash
 > svn merge -r current_version:previous_version
 > ```
+
 There is a shortcut to just revert the latest change `svn merge -c -REV .` or if you need to do multiple commits add them with a comma `svn merge -c -REV,-REV .`
 
 Once you do that, you will then need to commit the changes. `svn commit -m "Reverted to REV"`
@@ -80,6 +88,6 @@ Once you do that, you will then need to commit the changes. `svn commit -m "Reve
 ### Accept Server Cert
 
 ```bash
-svn --trust-server-cert 
+svn --trust-server-cert
 svn --trust-server-cert --non-interactive
 ```

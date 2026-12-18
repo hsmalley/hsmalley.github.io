@@ -17,6 +17,7 @@ Creating an archive is as simple as `-cf` the c is create and f is for file then
 > ```bash
 > tar -cf file.name.tar Dir.To.Tar or.Files.too
 > ```
+
 ### Compression & Decompression
 
 Tar has an automatic mode for a while now, as long as you a way to do it, tar will figure it out most of the time for you. Let's compress something with the new hotness of zstd. In this example `-avcf` stands for automatic, verbose, create, file
@@ -26,6 +27,7 @@ Tar has an automatic mode for a while now, as long as you a way to do it, tar wi
 > ```bash
 > tar -avcf file.name.tar.zst Dir.To.Tar and.or.Files.too
 > ```
+
 Now how about extracting a file?
 
 > [!example]
@@ -35,6 +37,7 @@ Now how about extracting a file?
 > # or to somewhere else
 > tar -avxf file.name.tar.gz -C /your/path/here
 > ```
+
 In that example we told tar to use the flags `-avxf` that stands for automatic, verbose, extract, file.
 
 #### Using Custom Compression
@@ -46,6 +49,7 @@ If you need to use something that isn't built into tar, for instance if you're u
 > ```bash
 > tar -I zstd -cf filename.tar.zst /your/path/here
 > ```
+
 - > Keep in mind, although this doesn’t apply to tar itself, when dealing with most compression programs there is a big difference between `-e` and `-x` being that `-e` will preserve paths.
   >
   > So if Alice made a tar file in `/home/alice/mytardis` that means that when Bob uses `-e` it will try to extract the data to the same path. So if Bob wants `/home/bob/mytardis` rather than `/home/alice/tardis` Bob needs to use the `-x` flag.
@@ -68,6 +72,7 @@ First things first, let's get a list of all the file in the tar. Here are two ex
 > tar -atf file.name.here.tar.bz2
 > tar -atf file.name.here.tar.zst --wildcards '*.png'
 > ```
+
 - > Don't worry if you leave off the `-a` as tar is pretty smart and will figure out that it's compressed. Just remember to use the main part of the command e.g. `-tf` at min.
 
 Now that you know the path in the file to the data you're going to use the `--delete` flag to remove the data or the `--append` flag to append data.
@@ -86,6 +91,7 @@ If you have a compressed tar you will need to decompress it, let's use `file.nam
 > tar -vf file.name.here.tar --append path/here/yes_this.bar
 > zstd file.name.here.tar -o file.name.here.tar.zstd
 > ```
+
 So what we did is decompress `file.name.here.tar.zstd` and that became `file.name.here.tar`. Now we removed `oops.foo` and added `yes_this.bar` to the tar file. Lastly we compressed `file.name.here.tar` to create a shiny new `file.name.here.tar.zstd`.
 
 ## Backups with Tar
@@ -101,6 +107,7 @@ When you want to create an incremental backup you will need to first create a fu
 > ```bash
 > tar -I zstd -g /path/to/backup/backup.snar -cf /path/to/backup/full_backup.tar.zst /path/to/data/here
 > ```
+
 This command will compress the backup using zstd, create the snar file, and make a fill backup. Once that's done you can make as many backups you want and the snar will store lists of changes between backups.
 
 Now to make our first incremental backup!
@@ -110,6 +117,7 @@ Now to make our first incremental backup!
 > ```bash
 > tar -I zstd -g /path/to/backup/backup.snar -cf /path/to/backup/$(date '+%F').tar.zst /path/to/data/here
 > ```
+
 ### Excluding Data
 
 Tar can exclude data a number of ways
@@ -127,6 +135,7 @@ Let's say we have 10 million small files that we need to move from `/var/omg/why
 > ```bash
 > tar -cf - /var/omg/why/did/you/do/this | tar -xf - -C /mnt/this/is/where/it/should/have/been
 > ```
+
 You can also do this over ssh! Now let's add some compression too!
 
 > [!example]
@@ -141,6 +150,7 @@ You can also do this over ssh! Now let's add some compression too!
 > # Get the data
 > ssh user@hostname "tar -cf - /var/lib/data" | tar -xvf - -C /var/lib/data/
 > ```
+
 - > The pipe view command `pv` will give you different information depending on where it's put and what flags are used. The example above shows the raw data being passed. If you wanted to see the compressed data passed then you should put it after `zstd`
 
 The above examples show how to use tar with ssh. You can mix and match as needed. Your only limit is your creativity!

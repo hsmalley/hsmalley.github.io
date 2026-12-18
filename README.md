@@ -14,7 +14,9 @@ and published to GitHub Pages.
 
 ```sh
 brew install hugo
+pre-commit install         # git hooks: lint/secrets/format (once per clone)
 hugo server            # http://localhost:1313
+pre-commit run --all-files   # full tree check
 ```
 
 ## Regenerate generated assets

@@ -6,7 +6,34 @@ on:
   pull_request:
     branches: [main]
 
+# Least privilege by default: GITHUB_TOKEN is read-only. The deploy
+# workflow that replaces this one at cutover escalates pages:write /
+# id-token:write in its own scope.
+permissions:
+  contents: read
+
+# One run per ref: superseded PR pushes cancel, main pushes take turns.
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
+  # Every hook in .pre-commit-config.yaml: whitespace/fixers, gitleaks,
+  # actionlint, markdownlint, prettier, editorconfig-checker, ruff —
+  # cached on the config hash so hook envs rebuild only when the config
+  # changes (horseradssh's Verify pattern).
+  style:
+    name: Style & security hooks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v10.4.2
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/pre-commit
+          key: pre-commit-${{ hashFiles('.pre-commit-config.yaml') }}
+      - run: uvx pre-commit run --all-files
+
   build:
     runs-on: ubuntu-latest
     steps:

@@ -15,33 +15,33 @@ Use netatalk to get the latest (final) spec of AFP running on your systems. Uses
 The short version is this: Install netatalk & avahi, open the ports on your FW, edit your `/etc/netatalk/afp.conf` file to add your shares. (Re)Start the netatalk service. Enjoy your shares and time machine. I tested this under Rocky 8 (CentOS 7 has since gone EOL). YMMV
 
 ```
-;  
-; Netatalk 3.x configuration file  
-;  
+;
+; Netatalk 3.x configuration file
+;
 
-[Global]  
+[Global]
 ; enable spotlight
 spotlight = yes
 ; play nice with samba
-ea = samba  
+ea = samba
 
 ; If you want to share your home(s)
-;[Homes]  
-;basedir regex = /home  
+;[Homes]
+;basedir regex = /home
 
 ; enable timemachine for backups
-[timemachine]  
+[timemachine]
 path = /hot-tub/timemachine/
-time machine = yes  
+time machine = yes
 vol size limit = 250000
 ; this limits it to 250GB
 
-;[AllTheFiles]  
-;path = /I/EAT/YOUR/FREE/SPACE  
+;[AllTheFiles]
+;path = /I/EAT/YOUR/FREE/SPACE
 
-[MyVol1]  
+[MyVol1]
 path = /I/Like/Cheese
 
-[MyVolumename2]  
+[MyVolumename2]
 path = /Data/Path/Here
 ```

@@ -15,6 +15,7 @@ Let's parse some json with `jq`. First we're going to need some json to work wit
 > ```bash
 > ffprobe -v quiet -print_format json -show_streams "${video}" >"${video}.json"
 > ```
+
 Now let's take a look at the json, we can either use the file we created or pipe it directly into `jq`
 
 > [!example]
@@ -24,6 +25,7 @@ Now let's take a look at the json, we can either use the file we created or pipe
 > # OR
 > jq < "${video}"
 > ```
+
 Let's parse the data in a few ways, ending with only selecting English subtitles. These methods can be mixed and matched as needed to get the information you require from json
 
 > [!example]

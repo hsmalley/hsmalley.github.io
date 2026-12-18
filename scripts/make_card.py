@@ -1,18 +1,21 @@
 #!/usr/bin/env python3
 """Generate the social (og/twitter) card: static/img/social-card.png."""
+
 import math
+
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 W, H = 1200, 630
-BG = (10, 0, 5)               # velvet near-black
-ORANGE = (217, 70, 239)       # velvet fuchsia primary
-AQUA = (45, 226, 230)         # Miami neon aqua
-TEXT = (243, 232, 255)         # lavender-white
-MUTED = (196, 167, 196)        # muted lavender
+BG = (10, 0, 5)  # velvet near-black
+ORANGE = (217, 70, 239)  # velvet fuchsia primary
+AQUA = (45, 226, 230)  # Miami neon aqua
+TEXT = (243, 232, 255)  # lavender-white
+MUTED = (196, 167, 196)  # muted lavender
 BOLD = "/System/Library/Fonts/Supplemental/Arial Bold.ttf"
 REG = "/System/Library/Fonts/Supplemental/Arial.ttf"
 
 img = Image.new("RGB", (W, H), BG)
+
 
 # Miami glow washes (blended straight onto the opaque backdrop;
 # quadratic falloff reaches exactly 0 at the inscribed circle -> no seams)
@@ -32,8 +35,9 @@ def _glow(box, rgb, alpha):
     mask = Image.frombytes("L", (w, h), b"".join(rows))
     img.paste(Image.new("RGB", (w, h), rgb), (x0, y0), mask)
 
-_glow((520, -220, 760, 760), (45, 226, 230), 70)    # aqua neon, upper right
-_glow((-140, 260, 640, 640), (255, 107, 157), 80)   # flamingo, lower left
+
+_glow((520, -220, 760, 760), (45, 226, 230), 70)  # aqua neon, upper right
+_glow((-140, 260, 640, 640), (255, 107, 157), 80)  # flamingo, lower left
 
 dr = ImageDraw.Draw(img)
 

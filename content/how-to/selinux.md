@@ -12,20 +12,24 @@ tags: ["linux", "security", "selinux"]
 ```
 sudo yum install policycoreutils-python-utils
 ```
+
 ```
 sudo grep audit.log /var/log/messages | audit2why
 sudo grep audit.log /var/log/messages | audit2allow --module-package=auditdlocal
 sudo semodule --install auditdlocal.pp
 ```
+
 ```
 sudo ausearch --raw | audit2why
 sudo ausearch --raw | audit2allow --module-package=auditdlocal
 sudo semodule --install auditdlocal.pp
 ```
+
 ```
 auditdlocal.pp
     <binary>
 ```
+
 ```
 auditdlocal.te
     module auditdlocal 1.0;
@@ -38,6 +42,7 @@ auditdlocal.te
 
     allow auditd_t var_log_t:file { create open read setattr };
 ```
+
 ```
 sudo checkmodule -M -m -o auditdlocal.mod auditdlocal.te
 sudo semodule_package -o auditdlocal.pp -m auditdlocal.mod

@@ -13,18 +13,21 @@ Joining a domain is pretty simple just run:
 ```
 realm join --verbose ipa.example.com
 ```
+
 Then to check to make sure everything is working:
 
 ```
 getent passwd admin@ipa.example.com
 ```
+
 > [!note]
 >
-> The `realm` tool *should* install the needed packages to join your domain. However the common packages are - oddjob, oddjob-mkhomedir, sssd-common, and freeipa-client. To speed up the process you can pre-install those packages.
+> The `realm` tool _should_ install the needed packages to join your domain. However the common packages are - oddjob, oddjob-mkhomedir, sssd-common, and freeipa-client. To speed up the process you can pre-install those packages.
 >
 > ```
 > dnf install -y oddjob oddjob-mkhomedir sssd-common freeipa-client
 > ```
+
 ### The Easy Way; with Ansible
 
 You can join a bunch of systems all at once using ansible.

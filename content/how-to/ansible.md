@@ -26,6 +26,7 @@ dnf install ansible
 # Debian Systems
 apt install ansible
 ```
+
 Once you have ansible installed let's run our first command to make sure everything is in good working order `ansible -i localhost localhost -m ping`
 
 > [!success]
@@ -37,6 +38,7 @@ Once you have ansible installed let's run our first command to make sure everyth
 >     "ping": "pong"
 > }
 > ```
+
 See that was pretty easy!
 
 ## My First Inventory File
@@ -49,6 +51,7 @@ The next thing we're going to do is create a very simple inventory.ini file.
 > [mygroup_name]
 > localhost
 > ```
+
 This file does one thing, tells ansible that `localhost` is in `my_group`
 
 That's all it does! Let's run our command again, this time using the inventory file.
@@ -61,6 +64,7 @@ That's all it does! Let's run our command again, this time using the inventory f
 >     "changed": false,
 >     "ping": "pong"
 > ```
+
 So we told ansible to use our inventory file `-i inventory.ini` and that we want to connect to `my_group` and run the ping module.
 
 > [!tip]
@@ -102,6 +106,7 @@ We can run commands too!
 > inventory.ini
 > svn
 > ```
+
 This told ansible that I want to run `ls` on `localhost` Let's try something a little more fun!
 
 > [!success]
@@ -111,6 +116,7 @@ This told ansible that I want to run `ls` on `localhost` Let's try something a l
 > localhost | CHANGED | rc=0 >>
 > (╯°□°)╯︵ ┻━┻ D O N T P A N I C
 > ```
+
 What changed there? We told ansible that we want to use the `ansible.builtin.command` module. Ansible assumes that if you do not specify a module name that you just want to run an [adhoc](https://docs.ansible.com/ansible/latest/command_guide/intro_adhoc.html) command. So what's a module? Simply put module is a connection of stuff that tells ansible how to do do stuff.
 
 Let's take this another step farther, how about we use ansible to make sure my mac does not have the dreaded `sl` command!
@@ -127,6 +133,7 @@ Let's take this another step farther, how about we use ansible to make sure my m
 >    ]
 > }
 > ```
+
 We can see that it says `"changed:" false` that means that it was not there. So no worries about [being punished](https://github.com/mtoyoda/sl) for messing up up a `ls`
 
 And now let's make sure I have the wonderful [`toilet`](http://caca.zoy.org/wiki/toilet) command!
@@ -144,6 +151,7 @@ And now let's make sure I have the wonderful [`toilet`](http://caca.zoy.org/wiki
 >    "unchanged_pkgs": []
 > }
 > ```
+
 So now we know how to use ad hoc commands. We can run them on all the hosts in our inventory file or just a group. What if we want to do more?
 
 > [!tip]
@@ -152,7 +160,7 @@ So now we know how to use ad hoc commands. We can run them on all the hosts in o
 
 ## Yaml? What the Hell is a Yaml?
 
-YAML stands for [*YAML Ain’t Markup Language.*](https://yaml.org/spec/1.2.2/) It's what most things use to store key value pairs in a way that humans can manage and understand without too much help. Pretty much everything with Ansible, (and most *cloud* stuff), uses yaml. When it comes to ansible it only cares about the content of the file and not the name, so you can use `.yml` or`.yaml`it only really matters to the humans (and sometimes Windows)
+YAML stands for [_YAML Ain’t Markup Language._](https://yaml.org/spec/1.2.2/) It's what most things use to store key value pairs in a way that humans can manage and understand without too much help. Pretty much everything with Ansible, (and most _cloud_ stuff), uses yaml. When it comes to ansible it only cares about the content of the file and not the name, so you can use `.yml` or`.yaml`it only really matters to the humans (and sometimes Windows)
 
 > [!tip]
 >
@@ -174,6 +182,7 @@ Let's just jump right into the deep end and make an inventory file using yaml. I
 >     alice:
 >     bob:
 > ```
+
 Here way have two hosts: alice & bob. If this was in ini it would look like
 
 ```ini
@@ -181,6 +190,7 @@ Here way have two hosts: alice & bob. If this was in ini it would look like
 alice
 bob
 ```
+
 So not much of a different from our first inventory.ini We can check this file with the `ansible-inventory` command
 
 ```bash
@@ -190,6 +200,7 @@ So not much of a different from our first inventory.ini We can check this file w
   |  |--alice
   |  |--bob
 ```
+
 Nothing really complex so far, let's add some more hosts and groups into our inventory.yml
 
 > [!example]
@@ -221,6 +232,7 @@ Nothing really complex so far, let's add some more hosts and groups into our inv
 >         group_3:
 >         group_4:
 > ```
+
 As you can see we can have many groups even groups that have other groups inside them. We can keep nesting groups as long as we follow the hosts, children, hosts naming. We can make sure this is a valid inventory by looking at with `ansible-inventory`
 
 ```bash
@@ -243,13 +255,14 @@ As you can see we can have many groups even groups that have other groups inside
   |  |--group_3
   |  |--group_4
 ```
+
 ## My First Playbook
 
 Now running commands one at a time is fine but it's a lot more fun to have something that does a lot of things on a lot of things. This is where Ansible shines!
 
 This is also where things start to get more information dense. So buckle up!
 
-Ansible will not change anything that doesn't need to be changed, this is important for ensuring something called *idempotency.* That means that no matter how many times we run the same thing, we're going to get the same results.
+Ansible will not change anything that doesn't need to be changed, this is important for ensuring something called _idempotency._ That means that no matter how many times we run the same thing, we're going to get the same results.
 
 Let's take a look at a simple but real playbook: `change_genesis.yml`
 
@@ -274,6 +287,7 @@ Let's take a look at a simple but real playbook: `change_genesis.yml`
 >         replace: "{{ genesis_ip }}"
 >       loop: "{{ files_to_change }}"
 > ```
+
 So what does this do? It may look complicated but it's fairly simple. This says look at these files for this string and replace it with that string.
 
 Starting from the top we have `name:` this is the name of the play. The play is what ansible calls it's group of actions or a single action. All plays should be named starting with a capital letter and end with a letter. It will still work if you do not do this, but it will complain the entire time. Kinda like when you don't put on your seat belt…
@@ -304,6 +318,7 @@ Let's look at the same thing done in bash
 > sed -i 's/10.173.0129/10.194.118.129/g' /etc/resolv.conf
 > sed -i 's/10.173.0129/10.194.118.129/g' /etc/profile.d/yum.sh
 > ```
+
 Now lets look at a script to do the same thing
 
 > [!example]
@@ -317,6 +332,7 @@ Now lets look at a script to do the same thing
 >   sed -i "s/${bad_genesis}/${genesis_ip}/g" "${file}"
 > done
 > ```
+
 You could also use the get a bigger hammer approach too `grep -rl "10.173.0.129" | xargs sed 's/10.173.0.129/10.194.118.129/g'` there's a lot of ways to do the same thing. So why do it with Ansible? Well idempotency aside we do not have to worry about what system is on the other end. That same module will work the same on Linux, Mac, Windows, BSD, etc. We can also chain multiple playbooks together in ways that trying to string together multiple shell scripts start to fail at. [Radssh](https://radssh.readthedocs.io/) is an incredible tool but it will only get you so far. Ansible provides a way to validate your configurations and document them in ways that other methods just simply can not do.
 
 ## Digressions Aside; how Do You Actually Run the Damn Thing!?
@@ -340,6 +356,7 @@ Let's break this down. `ansible-playbook` is the command that handles playbooks,
   post_tasks: # Any post-tasks needed for this playbook
   tasks: # The main body of the playbook
 ```
+
 Playbooks should follow this layout where possible. You may have some things that require more or less.
 
 ### Formatting and General Rules
@@ -369,6 +386,7 @@ Playbooks should follow this layout where possible. You may have some things tha
 > notify: YouHaveBeenWarned
 > ignore_errors: yes
 > ```
+
 What's wrong with this?
 
 - There is no name that starts with a capital letter
@@ -389,6 +407,7 @@ What's wrong with this?
 >     key: "{{ item }}"
 >   loop: "{{ keys }}"
 > ```
+
 Why is this better?
 
 - The task is named clearly and correctly

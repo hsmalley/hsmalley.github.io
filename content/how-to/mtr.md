@@ -19,6 +19,7 @@ Keep in mind that doing ICMP traceroutes might show packet loss because ICMP is 
 > mtr -T hostname.network
 > mtr -U hostname.network
 > ```
+
 The first command does ICMP, the second does TCP, the third does UDP.
 
 If you need to test a port number add `-P` with the port number. If you need to make a report to send to someone you can add the `-rw` flags on to the command. This will make something that you can copy & paste
@@ -30,6 +31,7 @@ If you need to test a port number add `-P` with the port number. If you need to 
 > ```
 > mtr -rwnb -z 2 -P 443 -T hostname.network
 > ```
+
 This does the following:
 
 - Creates a wide report (rw)
@@ -53,6 +55,7 @@ Use openssl to test your endpoint for life!
 > ```bash
 > openssl s_client -connect hostname.local:443
 > ```
+
 You can test any other port too, eg http, ssh, smtp, mysql, etc. If there's life it will give you something to work with. If you do test a TLS connection with it you will back all the cert data. However this is what it looks like on an active non-tls port
 
 > [!success]

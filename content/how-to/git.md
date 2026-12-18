@@ -11,6 +11,7 @@ tags: ["git"]
 ```bash
 git reset --hard; git pull --rebase; git fsck --full; git gc --auto
 ```
+
 ## Pull ALL THE THINGS
 
 > [!example]
@@ -20,6 +21,7 @@ git reset --hard; git pull --rebase; git fsck --full; git gc --auto
 > git fetch --all
 > git pull --all
 > ```
+
 ## Clone a Bare Repo, Useful for Hosting
 
 > [!example]
@@ -40,6 +42,7 @@ for x in $(echo *.git); do
         cd ..
 done
 ```
+
 ## Convert a Repo to Bare - Useful when a Big Oopsie Happens
 
 > [!example]
@@ -52,6 +55,7 @@ done
 > cd repo.git
 > git config --bool core.bare true
 > ```
+
 ## Git Commits failing to Sign
 
 This most likely happens when pin entry is broken
@@ -65,6 +69,7 @@ This most likely happens when pin entry is broken
 > echo "pinentry-program /opt/homebrew/bin/pinentry-mac" >> ~/.gnupg/gpg-agent.conf
 > killall gpg-agent
 > ```
+>
 > [!info]
 >
 > [Github's getting quick guide to git](https://docs.github.com/en/get-started/using-git/about-git)

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Generate favicon set: gradient 'HS' monogram on black (velvet-chains style)."""
+
 from PIL import Image, ImageDraw, ImageFont
 
 BG = (5, 0, 2, 255)  # near-black
@@ -23,9 +24,7 @@ def diagonal_gradient(size: int) -> Image.Image:
                 p1, c1 = STOPS[i + 1]
                 if p0 <= t <= p1:
                     f = 0 if p1 == p0 else (t - p0) / (p1 - p0)
-                    px[x, y] = tuple(
-                        int(c0[j] + (c1[j] - c0[j]) * f) for j in range(3)
-                    )
+                    px[x, y] = tuple(int(c0[j] + (c1[j] - c0[j]) * f) for j in range(3))
                     break
     return img
 
@@ -41,9 +40,7 @@ def make(size: int) -> Image.Image:
     md = ImageDraw.Draw(mask)
     x0, y0, x1, y1 = md.textbbox((0, 0), "HS", font=font)
     tw, th = x1 - x0, y1 - y0
-    md.text(
-        ((size - tw) / 2 - x0, (size - th) / 2 - y0), "HS", font=font, fill=255
-    )
+    md.text(((size - tw) / 2 - x0, (size - th) / 2 - y0), "HS", font=font, fill=255)
     img.paste(diagonal_gradient(size), (0, 0), mask)
     return img
 

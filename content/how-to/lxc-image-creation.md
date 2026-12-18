@@ -11,6 +11,7 @@ tags: ["linux", "lxc", "lxd"]
 > [!warning] ⚠️ THIS NEEDS SOME LOVE\
 > I wrote it back 2019 and I can do this without LXD now\
 > ✏️ If you want to use LXD this should still work
+
 ## Step 0
 
 We'll need the following to get started
@@ -26,6 +27,7 @@ sudo yum/apt install -y snap snapd
 sudo snap install lxd
 sudo lxd-init
 ```
+
 ## Step 1
 
 **NOTE: If you want to work with LXD/LXC without sudo then add your self of the LXD group**
@@ -34,10 +36,12 @@ sudo lxd-init
 sudo groupadd lxd
 sudo usermod -aG lxd $USER
 ```
+
 ```
 sudo lxc launch images:centos/7 NAMEHERE -c security.nesting=true -c security.privileged=true
 sudo lxc exec NAMEHERE -- bash
 ```
+
 ## Step 2
 
 ```
@@ -47,6 +51,7 @@ yum update
 yum install -y lxc lxc-templates lxc-extra
 lxc-create -n CONTAINERNAMEHERE -t centos
 ```
+
 Now that this is done you'll have a shinny new container!
 
 Now let's prepare it!
@@ -65,11 +70,13 @@ for x in `find /home/ -type f -name .bash_history` ; do truncate -s 0 $x ; done
 for x in `find /root/ -type f -name .bash_history` ; do truncate -s 0 $x ; done
 CTRL+D
 ```
+
 Once you have everything installed you'll want to edit the config file however you need it then tar it up.
 
 ```bash
 tar --numeric-owner -czvf ../CONTAINERNAMEHERE.tar.gz ./
 ```
+
 This does two things:
 
 - It compresses everything including the config
@@ -85,4 +92,5 @@ lxc-ls #Should show CONTAINERNAMEHERE
 lxc-start --name CONTAINERNAMEHERE #Should start it
 lxc-info --name CONTAINERNAMEHERE #Should show that it is running
 ```
+
 That's it! Enjoy!
