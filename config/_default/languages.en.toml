@@ -5,7 +5,6 @@ title = "Hugh Smalley"
 
 [params]
   isoCode = "en"
-  rtl = false
   dateFormat = "2 January 2006"
   description = "System Engineer based in South Florida. HPC, OS deployments, and systems automation."
 

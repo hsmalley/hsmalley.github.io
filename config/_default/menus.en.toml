@@ -1,9 +1,7 @@
 [[main]]
   name = "CV"
   pageRef = "/cv"
-  weight = 10
 
 [[main]]
   name = "How-Tos"
   pageRef = "/how-to"
-  weight = 30

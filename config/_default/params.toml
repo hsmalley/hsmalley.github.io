@@ -28,14 +28,8 @@ smartTOC = true
   showMoreLinkDest = "/how-to/"
 
 [article]
-  showDate = true
   showAuthor = false
-  showReadingTime = true
   showTableOfContents = true
-  showPagination = true
 
 [list]
-  showDate = true
-  showReadingTime = true
   showSummary = true
-  showPagination = true
