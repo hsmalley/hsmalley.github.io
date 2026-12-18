@@ -6,8 +6,6 @@ url: "/how-to/MTR/"
 tags: ["mtr", "networking"]
 ---
 
-> [!info] **March 2023 — kept as originally published.** Versions and commands may be stale; verify before use. Queued for a refresh.
-
 ## A Word about ICMP
 
 Keep in mind that doing ICMP traceroutes might show packet loss because ICMP is either turned off or very low priority depending on the carrier, load, and other factors. So while ICMP can give you an idea of where to look it isn't going to give you the whole story.

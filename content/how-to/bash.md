@@ -6,8 +6,6 @@ description: "Just because you can doesn't mean you should"
 tags: ["bash"]
 ---
 
-> [!info] **March 2023 — kept as originally published.** Versions and commands may be stale; verify before use. Queued for a refresh.
-
 .-
 ## Bash File Testing
 

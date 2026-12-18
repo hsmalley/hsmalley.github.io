@@ -6,8 +6,6 @@ description: "Make your problems scale with ease!"
 tags: ["kubernetes"]
 ---
 
-> [!info] **January 2024 — kept as originally published.** Versions and commands may be stale; verify before use. Queued for a refresh.
-
 ## Tips
 
 ### StatefulSets

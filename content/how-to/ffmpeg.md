@@ -6,8 +6,6 @@ description: "FFMPEG ‍‍and you!!!"
 tags: ["ffmpeg"]
 ---
 
-> [!info] **March 2023 — kept as originally published.** Versions and commands may be stale; verify before use. Queued for a refresh.
-
 ## Combine Video Files
 
 First make a video stream file. All this is a text file with the file names in listed by `file 'filename.mkv'` for each file. Here is a quick and easy way to generate that file:

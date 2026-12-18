@@ -6,8 +6,6 @@ description: "Using tmux allows us to multitask on the terminal"
 tags: ["bash", "ssh", "terminal", "tmux"]
 ---
 
-> [!info] **March 2023 — kept as originally published.** Versions and commands may be stale; verify before use. Queued for a refresh.
-
 ## Getting Started
 
 Before doing anything I recommend you getting [oh-my-tmux](https://github.com/gpakosz/.tmux).

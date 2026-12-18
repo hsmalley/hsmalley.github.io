@@ -6,8 +6,6 @@ description: "Welcome $HOME"
 tags: ["dotfiles"]
 ---
 
-> [!info] **April 2023 — kept as originally published.** Versions and commands may be stale; verify before use. Queued for a refresh.
-
 ## What Are Dotfiles?
 
 Dot files are the files that start with a period in your home dir. They're pretty much the config files that make your system yours. While they historically they've just been files in the root of your home they're slowly moving to your things like .config

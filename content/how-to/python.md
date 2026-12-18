@@ -6,8 +6,6 @@ description: "Let's get PYTHONIC!"
 tags: ["python"]
 ---
 
-> [!info] **March 2023 — kept as originally published.** Versions and commands may be stale; verify before use. Queued for a refresh.
-
 MacOS
 
 ```

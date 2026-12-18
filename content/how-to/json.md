@@ -6,8 +6,6 @@ description: "so you want to waste an afternoon…"
 tags: ["json"]
 ---
 
-> [!info] **March 2023 — kept as originally published.** Versions and commands may be stale; verify before use. Queued for a refresh.
-
 ## Ahoy `jq`
 
 Let's parse some json with `jq`. First we're going to need some json to work with. Let's use `ffprobe` to dump some from a video file

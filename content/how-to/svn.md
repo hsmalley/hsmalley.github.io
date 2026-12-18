@@ -6,8 +6,6 @@ description: "Apache Subversion"
 tags: ["svn"]
 ---
 
-> [!info] **March 2023 — kept as originally published.** Versions and commands may be stale; verify before use. Queued for a refresh.
-
 > [!info]
 >
 > Make sure your EDITORs are setup, if in doubt

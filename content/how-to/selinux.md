@@ -6,8 +6,6 @@ url: "/how-to/SELINUX/"
 tags: ["linux", "security", "selinux"]
 ---
 
-> [!info] **September 2023 — kept as originally published.** Versions and commands may be stale; verify before use. Queued for a refresh.
-
 > [!danger]\
 > WORK IN PROGRESS
 
