@@ -1,0 +1,26 @@
+baseURL = "https://hsmalley.github.io/"
+languageCode = "en-us"
+title = "Hugh Smalley"
+theme = "blowfish"
+copyright = "Copyright © 2023-2026 Hugh Smalley"
+
+enableRobotsTXT = true
+enableEmoji = true
+summaryLength = 30
+buildDrafts = false
+buildFuture = false
+
+[pagination]
+  pagerSize = 10
+
+[imaging]
+  anchor = "Center"
+
+[taxonomies]
+  tag = "tags"
+  category = "categories"
+  author = "authors"
+  series = "series"
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]

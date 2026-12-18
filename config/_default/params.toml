@@ -1,0 +1,49 @@
+# -- Theme Options --
+colorScheme = "autumn"
+defaultAppearance = "light"
+autoSwitchAppearance = true
+
+enableA11y = true
+enableSearch = true
+enableCodeCopy = true
+enableStructuredBreadcrumbs = true
+
+mainSections = ["blog", "how-to", "recipes"]
+
+highlightCurrentMenuArea = true
+smartTOC = true
+replyByEmail = false
+
+disableImageOptimization = false
+
+[header]
+  layout = "floating"
+  mobileMenuStyle = "dropdown"
+
+[footer]
+  showMenu = true
+  showCopyright = true
+  showThemeAttribution = true
+  showAppearanceSwitcher = true
+  showScrollToTop = true
+
+[homepage]
+  layout = "profile"
+  showRecent = true
+  showRecentItems = 6
+  showMoreLink = true
+  showMoreLinkText = "See all posts"
+
+[article]
+  showDate = true
+  showAuthor = false
+  showReadingTime = true
+  showTableOfContents = true
+  showBreadcrumbs = false
+  showPagination = true
+
+[list]
+  showDate = true
+  showReadingTime = true
+  showSummary = true
+  showPagination = true

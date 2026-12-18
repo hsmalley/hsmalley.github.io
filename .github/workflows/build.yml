@@ -1,0 +1,26 @@
+name: Build site
+
+on:
+  push:
+    branches: [main, redesign]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "0.172.4"
+
+      - run: hugo --minify
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: public

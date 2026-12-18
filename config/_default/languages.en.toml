@@ -1,0 +1,23 @@
+locale = "en"
+label = "English"
+weight = 1
+title = "Hugh Smalley"
+
+[params]
+  displayName = "English"
+  isoCode = "en"
+  rtl = false
+  dateFormat = "2 January 2006"
+  description = "System Engineer based in South Florida. HPC, OS deployments, and systems automation."
+
+[params.author]
+  name = "Hugh Smalley"
+  email = "hsmalley@duck.com"
+  image = "img/avatar.jpg"
+  headline = "System Engineer based in South Florida"
+  bio = "HPC, OS deployments, and systems automation — that's my jam."
+  links = [
+    { github = "https://github.com/hsmalley" },
+    { gitlab = "https://gitlab.com/hsmalley" },
+    { linkedin = "https://linkedin.com/in/hsmalley" },
+  ]

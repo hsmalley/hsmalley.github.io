@@ -1,21 +1,20 @@
 ---
-title: Resume
-author: Hugh Smalley
-website: https://hsmalley.github.io
-copyright: CC-BY-SA
+title: "CV"
+description: "Résumé of Hugh Smalley — System Engineer, HPC & systems automation."
+aliases: ["/resume/"]
 ---
 
 # Hugh Smalley
 
 System Engineer based in South Florida 🇺🇸 🏴󠁵󠁳󠁦󠁬󠁿
 
-[Email](mailto:hsmalley@duck.com) / [Website](https://hsmalley.github.io) / [LinkedIn](https://linkedin/in/hsmalley) / [Github](https://github.com/hsmalley)
+[Email](mailto:hsmalley@duck.com) / [Website](https://hsmalley.github.io) / [LinkedIn](https://linkedin.com/in/hsmalley) / [Github](https://github.com/hsmalley)
 
 ---
 
 ## 👨‍💻 Engineering Experience
 
-**_Sr System Engineer_** @ [LexisNexis Risk Solutions](https://risk.lexisnexis.com/) _(2018 - Present)_ <br> [HPCC](http://www.hpccsystems.com) Operations<br>
+**_Sr System Engineer_** @ [LexisNexis Risk Solutions](https://risk.lexisnexis.com/) _(2018 - Present)_ <br> [HPCC](http://www.hpccsystems.com/) Operations<br>
 
 - Operating systems and automation expert
 - Writing code, documentation, and tools to deploy super computing clusters exceeding 10,000 nodes
@@ -43,47 +42,64 @@ System Engineer based in South Florida 🇺🇸 🏴󠁵󠁳󠁦󠁬󠁿
 - Operating system deployment and automation expert
 - Network operation
 - Storage management
-- Tool creation based on powershell and c#
+- Tool creation based on powershell and C#
 
 ---
 
 ## 💬 Languages
 
-🇺🇸 **English**: Native <br> 🟩 **Esperanto**: Conversational-ish<br> 🇨🇺 Spanish: Beginner
+🇺🇸 **English**: Native <br>
+🟩 **Esperanto**: Conversational-ish<br>
+🇨🇺 Spanish: Beginner
 
-🇨**C/C++**:Beginner<br> 🦀 **Rust**: Beginner<br> 🐍 **Python**: Intermediate<br> 🐚 **Shell**: Expert<br> ⚡ **PowerShell**: Expert  
-🇾 **YAML**: Expert  
-🇲 **Markdown**: Expert
+🇨 **C/C++**: Beginner<br>
+🦀 **Rust**: Beginner<br>
+🐍 **Python**: Intermediate<br>
+🐚 **Shell**: Expert<br>
+⚡ **PowerShell**: Expert<br>
+🇾 **YAML**: Expert<br>
+📝 **Markdown**: Expert
 
 ---
 
 ## 🕹️ Hobbies
 
-🎲 **Table Top Games**<br>🎮 **Video Games**<br>🤖 **Microcontrollers**<br>💾 **Programing**<br>🎙️ **HAM Radio**<br>👨‍🍳 **Cooking**
+🎲 **Table Top Games**<br>
+🎮 **Video Games**<br>
+🤖 **Microcontrollers**<br>
+💾 **Programming**<br>
+🎙️ **HAM Radio**<br>
+👨‍🍳 **Cooking**
 
 ## 📌 Volunteering
 
-**Lexis Nexis Cares** - _(2019-Present)_  
-**Boy Scouts of America** - _(1999-2003)_  
+**Lexis Nexis Cares** - _(2019-Present)_<br>
+**Boy Scouts of America** - _(1999-2003)_<br>
 **Special Olympics** - _(2000-2003)_
 
 ## 🏆 Accomplishments
 
-**Google Knol** - _(2009)_ Awarded for best article on Unified Windows Image Deployment  
+**Google Knol** - _(2009)_ Awarded for best article on Unified Windows Image Deployment<br>
 **Technology Student of the Year** - _(2003)_
 
 ---
 
 ## 👨‍🎓 Education
 
-A+, Network+, Security+, Linux+<br> CompTIA _(exp 2013)_
+A+, Network+, Security+, Linux+<br>
+CompTIA _(exp 2013)_
 
-MOS, MCSA<br> Microsoft _(exp 2010)_
+MOS, MCSA<br>
+Microsoft _(exp 2010)_
 
-CCNA<br> Cisco Systems _(exp 2006)_
+CCNA<br>
+Cisco Systems _(exp 2006)_
 
-IPv6 Certified<br> Hurricane Electric _(no exp)_
+IPv6 Certified<br>
+Hurricane Electric _(no exp)_
 
-Miami Dade College - Information Systems<br> Wolfson Campus, Miami Florida, _(2003)_
+Miami Dade College - Information Systems<br>
+Wolfson Campus, Miami Florida, _(2003)_
 
-High School in Information Technology<br> Miami Central Sr High AOIT, Miami Florida, _(1999-2003)_
+High School in Information Technology<br>
+Miami Central Sr High AOIT, Miami Florida, _(1999-2003)_
