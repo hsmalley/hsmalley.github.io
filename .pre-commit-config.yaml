@@ -70,19 +70,19 @@ repos:
         additional_dependencies: ["prettier@3.10.3"]
 
   - repo: https://github.com/DavidAnson/markdownlint-cli2
-    rev: v0.24.2
+    rev: v0.25.0
     hooks:
       - id: markdownlint-cli2
 
   - repo: https://github.com/editorconfig-checker/editorconfig-checker
-    rev: v4.0.2
+    rev: v4.1.0
     hooks:
       - id: editorconfig-checker
 
   # Ruff for the two asset-generator scripts only; there is no other
   # Python in the repo.
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.6
+    rev: v0.17.8
     hooks:
       - id: ruff-check
         args: [--fix, --exit-non-zero-on-fix]
