@@ -27,7 +27,7 @@
   ],
   "packageRules": [
     {
-      "description": "One grouped PR for routine action bumps; majors stay separate and reviewable",
+      "description": "Grouped PR for routine action bumps; majors get their own PR and automerge too",
       "matchManagers": ["github-actions"],
       "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
       "groupName": "github-actions",
@@ -39,6 +39,13 @@
       "matchManagers": ["custom.regex"],
       "matchPackageNames": ["gohugoio/hugo"],
       "matchUpdateTypes": ["minor", "patch"],
+      "automerge": true
+    },
+    {
+      "description": "Majors ship as their own PR and automerge once CI is green; Blowfish theme majors stay dashboard-gated by the rule below",
+      "matchManagers": ["github-actions", "pre-commit", "custom.regex"],
+      "matchUpdateTypes": ["major"],
+      "addLabels": ["major"],
       "automerge": true
     },
     {
