@@ -29,9 +29,16 @@
     {
       "description": "One grouped PR for routine action bumps; majors stay separate and reviewable",
       "matchManagers": ["github-actions"],
-      "matchUpdateTypes": ["minor", "patch"],
+      "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
       "groupName": "github-actions",
       "addLabels": ["ci"],
+      "automerge": true
+    },
+    {
+      "description": "Hugo version pin rides CI and merges itself on minor/patch; majors get reviewed",
+      "matchManagers": ["custom.regex"],
+      "matchPackageNames": ["gohugoio/hugo"],
+      "matchUpdateTypes": ["minor", "patch"],
       "automerge": true
     },
     {
