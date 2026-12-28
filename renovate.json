@@ -15,16 +15,6 @@
     "automerge": true,
     "automergeType": "pr"
   },
-  "customManagers": [
-    {
-      "description": "Hugo version pinned in the build workflow",
-      "customType": "regex",
-      "managerFilePatterns": ["/^\\.github/workflows/[a-z-]+\\.yml$/"],
-      "matchStrings": ["hugo-version: \"(?<currentValue>[0-9.]+)\""],
-      "datasourceTemplate": "github-releases",
-      "depNameTemplate": "gohugoio/hugo"
-    }
-  ],
   "packageRules": [
     {
       "description": "Grouped PR for routine action bumps; majors get their own PR and automerge too",
@@ -35,15 +25,8 @@
       "automerge": true
     },
     {
-      "description": "Hugo version pin rides CI and merges itself on minor/patch; majors get reviewed",
-      "matchManagers": ["custom.regex"],
-      "matchPackageNames": ["gohugoio/hugo"],
-      "matchUpdateTypes": ["minor", "patch"],
-      "automerge": true
-    },
-    {
       "description": "Majors ship as their own PR and automerge once CI is green; Blowfish theme majors stay dashboard-gated by the rule below",
-      "matchManagers": ["github-actions", "pre-commit", "custom.regex"],
+      "matchManagers": ["github-actions", "pre-commit"],
       "matchUpdateTypes": ["major"],
       "addLabels": ["major"],
       "automerge": true
